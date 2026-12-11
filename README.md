@@ -14,6 +14,8 @@ from the repository root run `npm run new-edition -- --year <YYYY> --city <City>
 | Committee | `src/content/committee.ts` |
 | Keynote speakers | `src/content/speakers.ts` |
 | Calls (papers, tutorials, demos…) | `src/content/calls.tsx` |
+| Topics of the Call for Papers (site + printable CfP) | `src/content/topics.ts` |
+| Printable Call for Papers: logos, city drawing, paragraphs | `cfp/cfp.config.mjs` (build: `npm run cfp -- <folder>` from the repository root) |
 | Special sessions (one page each) | `src/content/special-sessions.tsx` |
 | For Authors pages | `src/content/authors.tsx` |
 | Programme grid | `src/content/schedule.json` |

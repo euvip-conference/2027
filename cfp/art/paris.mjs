@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-export const TONES = { back: '#9AB9CD', front: '#537D99', light: '#D3E0E9', water: '#E2EBF0' }
+export const TONES = { back: '#9AB9CD', front: '#537D99', light: '#D3E0E9', water: '#E2EBF0', gold: '#C9A24A', goldDark: '#A37D22' }
 const f = (n) => +n.toFixed(2)
 const rect = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}Z`
 
@@ -115,6 +115,65 @@ function invalides() {
   return { body: d }
 }
 
+/**
+ * Dôme des Invalides with its gilded dome, lantern and spire (the gold parts are returned apart).
+ * Church front with pediment, colonnaded drum, attic, ribbed dome. Centred on x = 0, about 102 high.
+ */
+function domeDesInvalides() {
+  let d = rect(-34, -24, 68, 24) + rect(-15, -32, 30, 32) + 'M-16.5 -32L0 -39L16.5 -32Z'
+  d += rect(-18, -51, 36, 15) + rect(-15.5, -56, 31, 5.2) // drum and attic
+  let light = ''
+  for (let x = -14.5; x <= 14.6; x += 3.625) light += rect(x - 0.55, -49.2, 1.1, 10.5) // drum columns
+  for (const x of [-27, -21, 19, 25]) light += rect(x, -19, 2.4, 9) // church windows
+  light += 'M-2.4 0V-9A2.4 2.4 0 0 1 2.4 -9V0Z' + rect(-12, -28, 24, 0.6) // door, cornice
+  const gold =
+    'M-14.5 -55.6C-14.5 -70 -7.5 -79.5 0 -80.5C7.5 -79.5 14.5 -70 14.5 -55.6Z' + // dome
+    rect(-2.7, -88, 5.4, 7.6) + 'M-3.3 -88Q0 -92 3.3 -88Z' + // lantern
+    'M-0.9 -90.5L0 -103L0.9 -90.5Z' // spire
+  let ribs = ''
+  for (const k of [-10.5, -6, -2, 2, 6, 10.5]) ribs += `M${k} -56Q${f(k * 0.82)} -71 0 -80`
+  ribs += 'M-14 -60h28M-13.2 -64h26.4'
+  return { body: d, light, gold, goldStroke: ribs }
+}
+
+/**
+ * Pont Alexandre III from the side: very flat single steel arch, balustrade with candelabra, and the
+ * four masonry pylons crowned with gilded Fames on winged horses (seen two by two, one at each end).
+ * Deck at y = 0, water at y = depth, `span` between the abutments.
+ */
+function pontAlexandre(span, depth) {
+  const a = 9 // abutment width
+  const L = span + 2 * a
+  // deck and abutments, with the flat arch cut out (evenodd)
+  let ev = rect(0, -2.6, L, 3.4) + rect(0, 0.8, L, depth - 0.8)
+  ev += `M${a} ${depth}Q${f(L / 2)} ${f(5.2 - depth)} ${f(L - a)} ${depth}Z`
+  // candelabra along the balustrade
+  let body = ''
+  for (let i = 1; i < 8; i++) {
+    const x = a + (span * i) / 8
+    body += rect(x - 0.35, -9, 0.7, 6.4) + `M${f(x - 2)} -9.4a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z` + `M${f(x + 0.2)} -9.4a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z` + `M${f(x - 0.9)} -10.6a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z`
+  }
+  // pylons: pedestal, square column with a sunk panel, capital; drawn over the rows behind
+  const P = 31 // top of the column
+  let over = '', overLight = ''
+  for (const cx of [a / 2, L - a / 2]) {
+    over += rect(cx - 5.5, -9, 11, 9.2) + rect(cx - 3.4, -P, 6.8, P - 9) + rect(cx - 4.6, -P - 2.4, 9.2, 2.6) + rect(cx - 3.6, -P - 4, 7.2, 1.8)
+    overLight += rect(cx - 5.5, -9.3, 11, 0.5) + rect(cx - 2.1, -P + 2.5, 0.45, P - 13.5) + rect(cx + 1.65, -P + 2.5, 0.45, P - 13.5) + rect(cx - 4.6, -P - 0.1, 9.2, 0.4)
+  }
+  // gilded group on each pylon: rearing winged horse led by a standing Fame
+  const fame = (cx, dir) => {
+    const X = (x) => f(cx + dir * x)
+    const Y = (y) => f(y + 41 - P - 4) // statue drawn for a plinth top at -41
+    return (
+      `M${X(-3.4)} ${Y(-41)}L${X(-2.6)} ${Y(-44.2)}C${X(-3.4)} ${Y(-46.4)} ${X(-2.6)} ${Y(-48.6)} ${X(-0.6)} ${Y(-48.8)}L${X(2)} ${Y(-49)}C${X(2.8)} ${Y(-51.6)} ${X(3.8)} ${Y(-53.6)} ${X(5)} ${Y(-53.6)}L${X(5.6)} ${Y(-51.8)}L${X(4.2)} ${Y(-49.6)}C${X(4.6)} ${Y(-47.8)} ${X(4)} ${Y(-45.8)} ${X(3)} ${Y(-44.8)}L${X(3.8)} ${Y(-41)}L${X(2.6)} ${Y(-41)}L${X(1.9)} ${Y(-44)}L${X(-1.2)} ${Y(-44)}L${X(-2)} ${Y(-41)}Z` +
+      `M${X(-0.6)} ${Y(-48.6)}C${X(-2.6)} ${Y(-53)} ${X(-5.4)} ${Y(-55.4)} ${X(-7.8)} ${Y(-56.4)}C${X(-6.2)} ${Y(-53.4)} ${X(-4.8)} ${Y(-50.6)} ${X(-2.4)} ${Y(-48.4)}Z` +
+      `M${X(-4.6)} ${Y(-41)}L${X(-4.4)} ${Y(-47.5)}L${X(-5.2)} ${Y(-47.8)}L${X(-4.9)} ${Y(-50.4)}a1 1 0 1 1 ${dir * 1.9} 0L${X(-2.8)} ${Y(-47.6)}L${X(-3.4)} ${Y(-47.4)}L${X(-3.2)} ${Y(-41)}Z`
+    )
+  }
+  const gold = fame(a / 2, 1) + fame(L - a / 2, -1)
+  return { evenodd: ev, body, light: rect(0, -0.4, L, 0.5) + rect(a, 1.4, span, 0.4), over, overLight, overGold: gold, width: L }
+}
+
 /** Eiffel Tower, centred on x = 0, `height` tall. Real proportions: 330 m, platforms 57 / 115 / 276 m, base 125 m. */
 function eiffel(height = 164) {
   const s = height / 330
@@ -187,13 +246,18 @@ function tree(seed, size = 1) {
 // ------------------------------------------------------------------ composition
 
 function scene() {
-  const layers = { back: [], front: [], light: [], stroke: [], water: [], ripples: [] }
+  const layers = { back: [], backGold: [], front: [], frontGold: [], light: [], stroke: [], over: [], water: [], ripples: [] }
   const put = (el, tone, x, y, k = 1) => {
     const g = (inner) => `<g transform="translate(${f(x)} ${f(y)})${k === 1 ? '' : ` scale(${k})`}">${inner}</g>`
     if (el.body) layers[tone].push(g(`<path d="${el.body}"/>`))
     if (el.evenodd) layers[tone].push(g(`<path fill-rule="evenodd" d="${el.evenodd}"/>`))
-    if (el.light) layers.light.push(g(`<path d="${el.light}"/>`))
+    if (el.light) (el.gold && tone === 'back' ? layers.backGold : layers.light).push(g(`<path${el.gold && tone === 'back' ? ` fill="${TONES.light}"` : ''} d="${el.light}"/>`))
     if (el.stroke) layers.stroke.push(g(`<path d="${el.stroke}"/>`))
+    if (el.gold) layers[`${tone}Gold`].push(g(`<path fill="${TONES.gold}" d="${el.gold}"/>`))
+    if (el.over) layers.over.push(g(`<path fill="${TONES.front}" d="${el.over}"/>`))
+    if (el.overLight) layers.over.push(g(`<path fill="${TONES.light}" d="${el.overLight}"/>`))
+    if (el.overGold) layers.over.push(g(`<path fill="${TONES.gold}" d="${el.overGold}"/>`))
+    if (el.goldStroke) layers[`${tone}Gold`].push(g(`<path fill="none" stroke="${TONES.goldDark}" stroke-width="0.55" d="${el.goldStroke}"/>`))
   }
   return { layers, put }
 }
@@ -205,16 +269,16 @@ function toSvg(W, H, layers, extra = '') {
   ${layers.water.join('\n  ')}
   <g fill="${TONES.back}">
     ${layers.back.join('\n    ')}
-  </g>
+  </g>${layers.backGold.length ? `\n  ${layers.backGold.join('\n  ')}` : ''}
   <g fill="${TONES.front}">
     ${layers.front.join('\n    ')}
-  </g>
+  </g>${layers.frontGold.length ? `\n  ${layers.frontGold.join('\n  ')}` : ''}
   <g fill="${TONES.light}">
     ${layers.light.join('\n    ')}
   </g>
   <g fill="none" stroke="${TONES.light}" stroke-width="0.45" opacity="0.8">
     ${layers.stroke.join('\n    ')}
-  </g>
+  </g>${layers.over.length ? `\n  ${layers.over.join('\n  ')}` : ''}
   ${layers.ripples.join('\n  ')}
   ${extra}
 </svg>
@@ -265,7 +329,7 @@ export function banner() {
   put(hill(), 'back', 360, Q, 0.95)
   put(sacreCoeur(), 'back', 360, Q - 46, 0.95)
   put(notreDame(), 'back', 404, Q, 0.98)
-  put(invalides(), 'back', 556, Q, 0.92)
+  put(domeDesInvalides(), 'back', 556, Q, 0.9)
   // front: Haussmann rows either side of the tower, Arc de Triomphe on the right
   x = 322
   ;[[30, 5, { cupola: 'left' }], [34, 6, {}], [26, 5, { roofH: 7 }], [32, 6, {}], [26, 5, { cupola: 'right' }]].forEach(([w, fl, o], j) => {
@@ -281,7 +345,7 @@ export function banner() {
   layers.front.push(`<path d="M0 ${Q}h${W}v6h${-W}Z"/>`)
   layers.light.push(`<path d="M0 ${Q + 1.2}h${W}v0.6h${-W}Z"/>`)
   layers.water.push(`<rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}" fill="${TONES.water}"/>`)
-  const br = bridge(34, 4, H - Q - 2)
+  const br = pontAlexandre(124, H - Q - 2)
   put(br, 'front', 318, Q + 2)
   let rip = ''
   for (let r = 0; r < 28; r++) {
@@ -308,17 +372,21 @@ export function poster() {
     x += w
     i++
   }
-  put(hill(), 'back', 150, Q, 1.25)
-  put(sacreCoeur(), 'back', 150, Q - 60, 1.25)
-  put(notreDame(), 'back', 238, Q, 1.22)
-  put(invalides(), 'back', 492, Q, 1.18)
-  // front: Arc de Triomphe, Haussmann rows, Eiffel Tower, rows on the right
+  put(hill(), 'back', 112, Q, 1.15)
+  put(sacreCoeur(), 'back', 112, Q - 55, 1.15)
+  put(notreDame(), 'back', 492, Q, 1.18)
+  // front: Arc de Triomphe, Haussmann rows, the Invalides on the axis of Pont Alexandre III, Eiffel Tower
   put(arcDeTriomphe(), 'front', 10, Q, 1.12)
   x = 76
-  ;[[34, 5, { cupola: 'left' }], [40, 6, {}], [28, 5, { roofH: 7 }], [44, 6, {}], [30, 5, {}], [38, 6, { cupola: 'right' }], [32, 5, {}]].forEach(([w, fl, o], j) => {
+  ;[[34, 5, { cupola: 'left' }], [40, 6, {}], [28, 5, { roofH: 7 }], [34, 6, { cupola: 'right' }]].forEach(([w, fl, o], j) => {
     put(haussmann(w, fl, { seed: 120 + j, ...o }), 'front', x, Q)
     x += w
   })
+  put(domeDesInvalides(), 'front', 250, Q, 1.12)
+  ;[[34, 5, { cupola: 'left' }], [34, 6, {}]].reduce((xx, [w, fl, o], j) => {
+    put(haussmann(w, fl, { seed: 130 + j, ...o }), 'front', xx, Q)
+    return xx + w
+  }, 290)
   ;[[32, 5, { cupola: 'left' }], [36, 6, {}], [30, 5, { roofH: 7 }]].reduce((xx, [w, fl, o], j) => {
     put(haussmann(w, fl, { seed: 140 + j, ...o }), 'front', xx, Q)
     return xx + w
@@ -328,15 +396,16 @@ export function poster() {
   layers.front.push(`<path d="M0 ${Q}h${W}v6h${-W}Z"/>`)
   layers.light.push(`<path d="M0 ${Q + 1.2}h${W}v0.6h${-W}Z"/>`)
   layers.water.push(`<rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}" fill="${TONES.water}"/>`)
-  const br = bridge(38, 4, 24)
-  put(br, 'front', 150, Q + 2)
+  const br = pontAlexandre(130, 24)
+  const bx = 250 - br.width / 2
+  put(br, 'front', bx, Q + 2)
   // the tower and the bridge mirrored in the water, faint
   const t = eiffel(226)
   layers.ripples.push(
     `<clipPath id="river"><rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}"/></clipPath>` +
       `<g clip-path="url(#river)" opacity="0.16" fill="${TONES.front}">` +
       `<g transform="translate(398 ${Q + 6}) scale(1 -0.62)"><path fill-rule="evenodd" d="${t.evenodd}"/></g>` +
-      `<g transform="translate(150 ${2 * (Q + 2 + 24) - (Q + 2)}) scale(1 -1)"><path fill-rule="evenodd" d="${br.evenodd}"/></g>` +
+      `<g transform="translate(${f(bx)} ${2 * (Q + 2 + 24) - (Q + 2)}) scale(1 -1)"><path fill-rule="evenodd" d="${br.evenodd}"/></g>` +
       `</g>`,
   )
   let rip = ''

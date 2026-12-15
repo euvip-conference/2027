@@ -137,6 +137,51 @@ function domeDesInvalides() {
 }
 
 /**
+ * Panthéon, front elevation from rue Soufflot, whole building: steps, main body with frieze, hexastyle
+ * portico and pediment, square base, colonnaded drum with balustrade, upper drum with windows, ribbed
+ * dome, lantern and cross. Centred on x = 0, about 86 wide and 100 high.
+ */
+function pantheon() {
+  let d = rect(-43, -1.4, 86, 1.4) + rect(-23.5, -3.6, 47, 2.3) // plinth, portico steps
+  d += rect(-42, -30, 84, 28.7) + rect(-43, -31.8, 86, 1.9) // main body and cornice
+  d += rect(-22, -27.4, 44, 4.8) + 'M-23 -27.3L0 -37L23 -27.3Z' // portico entablature and pediment
+  d += rect(-21, -40.5, 42, 8.8) + rect(-22, -41.6, 44, 1.2) // square base of the drum
+  d += rect(-18, -55.5, 36, 14) + rect(-19.2, -58, 38.4, 2.6) + rect(-18.4, -60.2, 36.8, 2.3) // peristyle, entablature, balustrade
+  d += rect(-14.6, -66.6, 29.2, 6.5) + rect(-15.3, -67.4, 30.6, 0.9) // upper drum
+  d += 'M-14.4 -67.3C-14.4 -79 -7.6 -85.4 0 -86.2C7.6 -85.4 14.4 -79 14.4 -67.3Z' // dome
+  d += rect(-3.6, -87.6, 7.2, 1.6) + rect(-2.7, -93, 5.4, 5.5) + 'M-3.2 -93Q0 -96.6 3.2 -93Z' // lantern
+  d += rect(-0.4, -100.4, 0.8, 4.4) + rect(-1.5, -99.1, 3, 0.7) // cross
+
+  let light = '', shade = ''
+  // portico: five shadowed openings between six columns, the great door behind the middle one
+  for (let i = 0; i < 5; i++) shade += rect(-17.5 + i * 7 + 1.45, -22.2, 4.1, 18.4)
+  light += 'M-1.5 -3.8V-13.2A1.5 1.5 0 0 1 1.5 -13.2V-3.8Z'
+  for (let i = 0; i < 6; i++) light += rect(-17.5 + i * 7 - 1.6, -22.6, 3.2, 0.45) // capitals
+  // frieze under the main cornice, corner pilasters, blind wings
+  light += rect(-41.2, -28.4, 82.4, 0.5)
+  for (let x = -40; x <= 40; x += 2) if (Math.abs(x) > 22) light += rect(x - 0.35, -27.3, 0.7, 1.1)
+  light += rect(-40.6, -26.4, 0.6, 24.6) + rect(40, -26.4, 0.6, 24.6) + rect(-24.6, -26.4, 0.6, 24.6) + rect(24, -26.4, 0.6, 24.6)
+  light += rect(-36, -20, 8, 0.5) + rect(28, -20, 8, 0.5) + rect(-36, -9, 8, 0.5) + rect(28, -9, 8, 0.5)
+  // pediment tympanum line, base of the drum
+  light += 'M-19 -28.2L0 -35.1L19 -28.2L18.2 -28.2L0 -34.4L-18.2 -28.2Z' + rect(-20, -36, 40, 0.5)
+  // peristyle: openings between the columns, narrower towards the sides of the round drum
+  const N = 12
+  for (let i = 1; i < N; i++) {
+    const a = (i / N) * Math.PI
+    const x = -16.4 * Math.cos(a), w = 1.55 * Math.sin(a)
+    shade += rect(x - w / 2, -53.8, w, 11)
+  }
+  // balusters, upper drum windows, lantern openings
+  for (let x = -17.4; x <= 17.5; x += 1.45) light += rect(x - 0.3, -59.6, 0.6, 1.3)
+  for (const x of [-10.5, -5.2, 0, 5.2, 10.5]) light += rect(x - 1, -65, 2, 3.4)
+  for (const x of [-1.5, 0, 1.5]) light += rect(x - 0.35, -92, 0.7, 3.6)
+  // dome ribs
+  let ribs = ''
+  for (const k of [-10.5, -6, -2, 2, 6, 10.5]) ribs += `M${k} -67.5Q${f(k * 0.82)} -80 0 -85.6`
+  return { body: d, light, shade, stroke: ribs }
+}
+
+/**
  * Pont Alexandre III from the side: very flat single steel arch, balustrade with candelabra, and the
  * four masonry pylons crowned with gilded Fames on winged horses (seen two by two, one at each end).
  * Deck at y = 0, water at y = depth, `span` between the abutments.
@@ -246,11 +291,12 @@ function tree(seed, size = 1) {
 // ------------------------------------------------------------------ composition
 
 function scene() {
-  const layers = { back: [], backGold: [], front: [], frontGold: [], light: [], stroke: [], over: [], water: [], ripples: [] }
+  const layers = { back: [], backGold: [], front: [], frontGold: [], shade: [], light: [], stroke: [], over: [], water: [], ripples: [] }
   const put = (el, tone, x, y, k = 1) => {
     const g = (inner) => `<g transform="translate(${f(x)} ${f(y)})${k === 1 ? '' : ` scale(${k})`}">${inner}</g>`
     if (el.body) layers[tone].push(g(`<path d="${el.body}"/>`))
     if (el.evenodd) layers[tone].push(g(`<path fill-rule="evenodd" d="${el.evenodd}"/>`))
+    if (el.shade) layers.shade.push(g(`<path d="${el.shade}"/>`))
     if (el.light) (el.gold && tone === 'back' ? layers.backGold : layers.light).push(g(`<path${el.gold && tone === 'back' ? ` fill="${TONES.light}"` : ''} d="${el.light}"/>`))
     if (el.stroke) layers.stroke.push(g(`<path d="${el.stroke}"/>`))
     if (el.gold) layers[`${tone}Gold`].push(g(`<path fill="${TONES.gold}" d="${el.gold}"/>`))
@@ -272,7 +318,7 @@ function toSvg(W, H, layers, extra = '') {
   </g>${layers.backGold.length ? `\n  ${layers.backGold.join('\n  ')}` : ''}
   <g fill="${TONES.front}">
     ${layers.front.join('\n    ')}
-  </g>${layers.frontGold.length ? `\n  ${layers.frontGold.join('\n  ')}` : ''}
+  </g>${layers.frontGold.length ? `\n  ${layers.frontGold.join('\n  ')}` : ''}${layers.shade.length ? `\n  <g fill="${TONES.back}">${layers.shade.join('')}</g>` : ''}
   <g fill="${TONES.light}">
     ${layers.light.join('\n    ')}
   </g>
@@ -372,21 +418,22 @@ export function poster() {
     x += w
     i++
   }
-  put(hill(), 'back', 112, Q, 1.15)
-  put(sacreCoeur(), 'back', 112, Q - 55, 1.15)
+  put(hill(), 'back', 104, Q, 1.1)
+  put(sacreCoeur(), 'back', 104, Q - 53, 1.1)
   put(notreDame(), 'back', 492, Q, 1.18)
-  // front: Arc de Triomphe, Haussmann rows, the Invalides on the axis of Pont Alexandre III, Eiffel Tower
+  // front: Arc de Triomphe, rows, the Panthéon standing free in the centre, rows, Eiffel Tower, rows
   put(arcDeTriomphe(), 'front', 10, Q, 1.12)
   x = 76
-  ;[[34, 5, { cupola: 'left' }], [40, 6, {}], [28, 5, { roofH: 7 }], [34, 6, { cupola: 'right' }]].forEach(([w, fl, o], j) => {
+  ;[[34, 5, { cupola: 'left' }], [38, 6, {}]].forEach(([w, fl, o], j) => {
     put(haussmann(w, fl, { seed: 120 + j, ...o }), 'front', x, Q)
     x += w
   })
-  put(domeDesInvalides(), 'front', 250, Q, 1.12)
-  ;[[34, 5, { cupola: 'left' }], [34, 6, {}]].reduce((xx, [w, fl, o], j) => {
+  const PX = 230, PK = 1.42
+  put(pantheon(), 'front', PX, Q, PK)
+  ;[[30, 5, { cupola: 'left' }], [26, 6, {}]].reduce((xx, [w, fl, o], j) => {
     put(haussmann(w, fl, { seed: 130 + j, ...o }), 'front', xx, Q)
     return xx + w
-  }, 290)
+  }, 300)
   ;[[32, 5, { cupola: 'left' }], [36, 6, {}], [30, 5, { roofH: 7 }]].reduce((xx, [w, fl, o], j) => {
     put(haussmann(w, fl, { seed: 140 + j, ...o }), 'front', xx, Q)
     return xx + w
@@ -396,8 +443,8 @@ export function poster() {
   layers.front.push(`<path d="M0 ${Q}h${W}v6h${-W}Z"/>`)
   layers.light.push(`<path d="M0 ${Q + 1.2}h${W}v0.6h${-W}Z"/>`)
   layers.water.push(`<rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}" fill="${TONES.water}"/>`)
-  const br = pontAlexandre(130, 24)
-  const bx = 250 - br.width / 2
+  const br = pontAlexandre(142, 24) // pylons stand just clear of the Panthéon on either side
+  const bx = PX - br.width / 2
   put(br, 'front', bx, Q + 2)
   // the tower and the bridge mirrored in the water, faint
   const t = eiffel(226)

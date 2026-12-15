@@ -27,7 +27,7 @@ export function Hero() {
 
       <div className="relative w-full text-center text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] sm:text-left">
         {site.anniversary ? (
-          <p className="mb-6 ml-0 inline-block border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase backdrop-blur-md sm:mb-8 sm:ml-10 sm:text-sm lg:ml-24">
+          <p className="mb-6 ml-0 inline-block border border-[#d9b663]/80 bg-[#d9b663]/10 px-4 py-1.5 text-[#e3c37a] text-xs font-semibold tracking-[0.2em] uppercase backdrop-blur-md sm:mb-8 sm:ml-10 sm:text-sm lg:ml-24">
             {ordinal(site.anniversary)} anniversary · {site.year - site.anniversary + 1}–{site.year}
           </p>
         ) : null}

@@ -4,7 +4,8 @@
  *
  *   node editions/euvip2027/cfp/art/paris.mjs
  *
- * Writes ../paris-skyline.svg (CfP header) and ../paris-banner.svg (email banner scene, 600×200).
+ * Writes ../paris-skyline.svg (CfP header), ../paris-banner.svg (email banner scene, 600×200) and
+ * ../paris-poster.svg (social poster scene, 540×300).
  * Every landmark is drawn in its own coordinates (ground at y = 0) and placed with a transform,
  * so compositions can be rearranged freely. The Eiffel Tower keeps its real proportions.
  */
@@ -292,8 +293,64 @@ export function banner() {
   return toSvg(W, H, layers)
 }
 
+/**
+ * Social poster scene, 540×300 (drawn at 2× on a 1080-wide poster): the whole city across the width,
+ * the Seine below with a bridge and the tower reflected in the water.
+ */
+export function poster() {
+  const W = 540, H = 300, Q = 232 // quay top
+  const { layers, put } = scene()
+  // back: roofs all along, Montmartre and Sacré-Cœur, Notre-Dame, Invalides
+  let x = -6, i = 0
+  while (x < W) {
+    const w = 24 + ((i * 37) % 17)
+    put(haussmann(w, 2 + (i % 2), { windows: false, seed: 100 + i, roofH: 6, floorH: 7.5 }), 'back', x, Q)
+    x += w
+    i++
+  }
+  put(hill(), 'back', 150, Q, 1.25)
+  put(sacreCoeur(), 'back', 150, Q - 60, 1.25)
+  put(notreDame(), 'back', 238, Q, 1.22)
+  put(invalides(), 'back', 492, Q, 1.18)
+  // front: Arc de Triomphe, Haussmann rows, Eiffel Tower, rows on the right
+  put(arcDeTriomphe(), 'front', 10, Q, 1.12)
+  x = 76
+  ;[[34, 5, { cupola: 'left' }], [40, 6, {}], [28, 5, { roofH: 7 }], [44, 6, {}], [30, 5, {}], [38, 6, { cupola: 'right' }], [32, 5, {}]].forEach(([w, fl, o], j) => {
+    put(haussmann(w, fl, { seed: 120 + j, ...o }), 'front', x, Q)
+    x += w
+  })
+  ;[[32, 5, { cupola: 'left' }], [36, 6, {}], [30, 5, { roofH: 7 }]].reduce((xx, [w, fl, o], j) => {
+    put(haussmann(w, fl, { seed: 140 + j, ...o }), 'front', xx, Q)
+    return xx + w
+  }, 444)
+  put(eiffel(226), 'front', 398, Q)
+  // quay, river, bridge, reflections
+  layers.front.push(`<path d="M0 ${Q}h${W}v6h${-W}Z"/>`)
+  layers.light.push(`<path d="M0 ${Q + 1.2}h${W}v0.6h${-W}Z"/>`)
+  layers.water.push(`<rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}" fill="${TONES.water}"/>`)
+  const br = bridge(38, 4, 24)
+  put(br, 'front', 150, Q + 2)
+  // the tower and the bridge mirrored in the water, faint
+  const t = eiffel(226)
+  layers.ripples.push(
+    `<clipPath id="river"><rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}"/></clipPath>` +
+      `<g clip-path="url(#river)" opacity="0.16" fill="${TONES.front}">` +
+      `<g transform="translate(398 ${Q + 6}) scale(1 -0.62)"><path fill-rule="evenodd" d="${t.evenodd}"/></g>` +
+      `<g transform="translate(150 ${2 * (Q + 2 + 24) - (Q + 2)}) scale(1 -1)"><path fill-rule="evenodd" d="${br.evenodd}"/></g>` +
+      `</g>`,
+  )
+  let rip = ''
+  for (let r = 0; r < 46; r++) {
+    const rx = (r * 47 + ((r * r * 13) % 29)) % W, ry = Q + 11 + ((r * 37) % 53), rw = 8 + ((r * 11) % 18)
+    rip += `M${rx} ${f(ry)}h${rw}`
+  }
+  layers.ripples.push(`<path d="${rip}" stroke="${TONES.front}" stroke-width="0.8" stroke-linecap="round" opacity="0.35" fill="none"/>`)
+  return toSvg(W, H, layers)
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(join(here, '..', 'paris-skyline.svg'), skyline())
   writeFileSync(join(here, '..', 'paris-banner.svg'), banner())
-  console.log('Wrote cfp/paris-skyline.svg and cfp/paris-banner.svg')
+  writeFileSync(join(here, '..', 'paris-poster.svg'), poster())
+  console.log('Wrote cfp/paris-skyline.svg, cfp/paris-banner.svg and cfp/paris-poster.svg')
 }

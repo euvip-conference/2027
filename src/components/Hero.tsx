@@ -26,6 +26,11 @@ export function Hero() {
       <div className={`absolute inset-0 ${hasVideo || hasImage ? 'bg-black/45' : 'bg-black/10'}`} aria-hidden="true" />
 
       <div className="relative w-full text-center text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.55)] sm:text-left">
+        {site.anniversary ? (
+          <p className="mb-6 ml-0 inline-block border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase backdrop-blur-md sm:mb-8 sm:ml-10 sm:text-sm lg:ml-24">
+            {ordinal(site.anniversary)} anniversary · {site.year - site.anniversary + 1}–{site.year}
+          </p>
+        ) : null}
         <h1 className="ml-0 text-4xl leading-[1.15] font-extrabold sm:ml-10 sm:text-5xl sm:leading-[1.2] lg:ml-24 lg:text-6xl lg:leading-[1.3]">
           {ordinal(site.number)} {seriesFirstLine(site.seriesName)} <br />
           {seriesSecondLine(site.seriesName)} <br /> {site.shortName}

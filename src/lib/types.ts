@@ -23,6 +23,8 @@ export type EditionConfig = {
   seriesName: string
   city: string
   country: string
+  /** Optional milestone of the series, e.g. 20 → "20th anniversary" on the home page, CfP and graphics. */
+  anniversary?: number | null
   /** ISO dates (YYYY-MM-DD). Leave null until confirmed: the site then shows "Dates to be announced". */
   startDate: string | null
   endDate: string | null

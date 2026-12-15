@@ -11,6 +11,7 @@ const edition: EditionConfig = {
   seriesName: 'European Conference on Visual Information Processing',
   city: 'Paris',
   country: 'France',
+  anniversary: 20, // the series began in 2008 (VISPA, Université Paris 13): 2027 is its 20th year
 
   startDate: '2027-10-25', // Monday
   endDate: '2027-10-28', // Thursday

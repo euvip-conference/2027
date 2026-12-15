@@ -34,7 +34,8 @@ export default {
   // Review both paragraphs each year (page limit, review process, awards).
   intro:
     'The {ordinal} European Conference on Visual Information Processing will be held in {place}, from {dates}, hosted by {host}; ' +
-    'the first day will be dedicated to (one-day) tutorials. The conference will bring together leading experts from academia ' +
+    'the first day will be dedicated to (one-day) tutorials. This edition marks the 20^th^ anniversary of the series, which began in ' +
+    '2008 at Université Paris 13, now Université Sorbonne Paris Nord. The conference will bring together leading experts from academia ' +
     'and industry interested in visual information processing, applications and performance assessment for all types of visual ' +
     'modalities. The program will feature lecture, poster and plenary sessions, as well as tutorials and demo/industrial exhibitions.',
 

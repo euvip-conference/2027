@@ -21,6 +21,7 @@ export default {
   dates: [],
 
   // City drawing at the top right: an SVG file in this folder, or null.
+  bannerArt: 'paris-banner.svg', // email banner scene, 600×200 (npm run email-banner)
   skyline: 'paris-skyline.svg', // drawn for 2027: Sacré-Cœur, Arc de Triomphe, Haussmann rows, Notre-Dame, Eiffel Tower, Invalides
 
   // Technical co-sponsor logos beside the dates (e.g. an IEEE section, EURASIP): files in this folder.

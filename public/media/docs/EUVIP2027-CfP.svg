@@ -11,7 +11,6 @@
 <g id="fill-in-highlights">
 <rect x="36" y="112" width="66.5" height="38" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
 <rect x="112.5" y="112" width="66.5" height="38" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
-<rect x="190.5" y="114.1" width="199.69" height="17.7" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="33.5" y="246.68" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="33.5" y="263.97" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="33.5" y="307.65" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
@@ -25,7 +24,6 @@
 <rect x="535.59" y="357.7" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="599.35" y="379.08" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="627.52" y="400.47" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="577.79" y="481.45" width="101.61" height="14.75" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="121.39" y="1077.82" width="83.69" height="15.34" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="397.2" y="1053" width="105.6" height="44" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
 <rect x="524.8" y="1053" width="105.6" height="44" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
@@ -314,7 +312,7 @@
 <text y="83" font-size="21" font-weight="800" fill="#2f566e"><tspan x="136">Information Processing EUVIP 2027</tspan></text>
 <text x="69.25" y="134.5" font-size="10" text-anchor="middle" fill="#b4532a" class="fill-in">Co-sponsor</text>
 <text x="145.75" y="134.5" font-size="10" text-anchor="middle" fill="#b4532a" class="fill-in">Co-sponsor</text>
-<text y="127" font-size="15" font-weight="700" fill="#2f566e"><tspan x="193" fill="#b4532a" class="fill-in">DD.MM.2027 – DD.MM.2027</tspan></text>
+<text y="127" font-size="15" font-weight="700" fill="#2f566e"><tspan x="193">25.10.2027 – 28.10.2027</tspan></text>
 <text y="146" font-size="15" font-weight="700" fill="#2f566e"><tspan x="193">Paris, France</tspan></text>
 <text x="36" y="205" font-size="23" font-weight="700" fill="#2f566e">Organizing Committee</text>
 <text y="241" font-size="14" font-weight="400" fill="#4d7a99"><tspan x="36" font-weight="700">General Chairs</tspan></text>
@@ -334,11 +332,11 @@
 <text y="390.69" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Student Session Submissions:</tspan><tspan x="601.85" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
 <text y="412.08" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Camera Ready Paper Submissions:</tspan><tspan x="630.02" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
 <text x="36" y="456.2049999999999" font-size="23" font-weight="700" fill="#2f566e">Call for Papers</text>
-<text y="492.2" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">The 15</tspan><tspan x="74.12" font-size="7.75" dy="-4.5">th</tspan><tspan x="84.03" dy="4.5">European Conference on Visual Information Processing will be held in Paris, France, from</tspan><tspan x="580.29" fill="#b4532a" class="fill-in">conference dates</tspan><tspan x="676.89">, hosted by</tspan></text>
-<text y="509.04" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Université Sorbonne Paris Nord; the first day will be dedicated to (one-day) tutorials. The conference will bring together leading</tspan></text>
-<text y="525.87" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">experts from academia and industry interested in visual information processing, applications and performance assessment for all</tspan></text>
-<text y="542.71" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">types of visual modalities. The program will feature lecture, poster and plenary sessions, as well as tutorials and demo/industrial</tspan></text>
-<text y="559.54" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">exhibitions.</tspan></text>
+<text y="492.2" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">The 15</tspan><tspan x="74.12" font-size="7.75" dy="-4.5">th</tspan><tspan x="84.03" dy="4.5">European Conference on Visual Information Processing will be held in Paris, France, from 25 October to 28 October 2027,</tspan></text>
+<text y="509.04" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">hosted by Université Sorbonne Paris Nord; the first day will be dedicated to (one-day) tutorials. The conference will bring together</tspan></text>
+<text y="525.87" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">leading experts from academia and industry interested in visual information processing, applications and performance</tspan></text>
+<text y="542.71" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">assessment for all types of visual modalities. The program will feature lecture, poster and plenary sessions, as well as tutorials</tspan></text>
+<text y="559.54" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">and demo/industrial exhibitions.</tspan></text>
 <text y="578.38" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Topics of interest include, but are not limited to:</tspan></text>
 <text y="614.49" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Modalities:</tspan></text>
 <text y="629.96" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Conventional image and video</tspan></text>

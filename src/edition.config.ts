@@ -12,8 +12,8 @@ const edition: EditionConfig = {
   city: 'Paris',
   country: 'France',
 
-  startDate: null, // e.g. '2027-09-27'
-  endDate: null, // e.g. '2027-09-30'
+  startDate: '2027-10-25', // Monday
+  endDate: '2027-10-28', // Thursday
   localTimeLabel: 'local time (Paris)',
 
   hosts: [{ label: 'Université Sorbonne Paris Nord', href: 'https://www.univ-spn.fr/' }],

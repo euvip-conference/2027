@@ -11,19 +11,6 @@
 <g id="fill-in-highlights">
 <rect x="36" y="112" width="66.5" height="38" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
 <rect x="112.5" y="112" width="66.5" height="38" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
-<rect x="33.5" y="246.3" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="33.5" y="263.21" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="33.5" y="305.93" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="33.5" y="322.84" width="157.98" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="530.57" y="229.39" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="547.64" y="250.31" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="586.26" y="271.22" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="536.05" y="292.14" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="535.97" y="313.05" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="535.68" y="333.97" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="535.59" y="354.88" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="599.35" y="375.8" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-<rect x="627.52" y="396.71" width="98.56" height="15.93" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="121.39" y="1077.82" width="83.69" height="15.34" rx="2" fill="#fff1e6" stroke="#efb48d" stroke-width="0.7" stroke-dasharray="2 1.5"/>
 <rect x="397.2" y="1053" width="105.6" height="44" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
 <rect x="524.8" y="1053" width="105.6" height="44" rx="3" fill="#fff1e6" stroke="#efb48d" stroke-width="0.8" stroke-dasharray="3 2"/>
@@ -307,8 +294,8 @@
 </g>
 <rect x="36" y="213" width="56" height="4" rx="2" fill="#2f566e"/>
 <rect x="414" y="213" width="56" height="4" rx="2" fill="#2f566e"/>
-<rect x="36" y="459.69500000000016" width="56" height="4" rx="2" fill="#2f566e"/>
-<line x1="397" y1="610.07" x2="397" y2="944.26" stroke="#c9d6df" stroke-width="1"/>
+<rect x="36" y="487.9000000000001" width="56" height="4" rx="2" fill="#2f566e"/>
+<line x1="397" y1="631.4" x2="397" y2="947.04" stroke="#c9d6df" stroke-width="1"/>
 </g>
 
 <g id="text">
@@ -320,74 +307,79 @@
 <text y="146" font-size="15" font-weight="700" fill="#2f566e"><tspan x="193">Paris, France</tspan></text>
 <text x="36" y="205" font-size="23" font-weight="700" fill="#2f566e">Organizing Committee</text>
 <text y="241" font-size="14" font-weight="400" fill="#4d7a99"><tspan x="36" font-weight="700">General Chairs</tspan></text>
-<text y="257.91" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36" fill="#b4532a" class="fill-in">Name, Affiliation, Country</tspan></text>
-<text y="274.82" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36" fill="#b4532a" class="fill-in">Name, Affiliation, Country</tspan></text>
-<text y="300.63" font-size="14" font-weight="400" fill="#4d7a99"><tspan x="36" font-weight="700">Technical Programme Chairs</tspan></text>
-<text y="317.54" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36" fill="#b4532a" class="fill-in">Name, Affiliation, Country</tspan></text>
-<text y="334.45" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36" fill="#b4532a" class="fill-in">Name, Affiliation, Country</tspan></text>
+<text y="256.96" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">Azeddine Beghdadi, Sorbonne Paris Nord University,</tspan></text>
+<text y="272.92" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">France</tspan></text>
+<text y="288.88" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">Faouzi Alaya-Cheikh, NTNU, Gjøvik, Norway</tspan></text>
+<text y="313.24" font-size="14" font-weight="400" fill="#4d7a99"><tspan x="36" font-weight="700">Technical Programme Chairs</tspan></text>
+<text y="329.2" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">Nuno Rodrigues, Polytechnic University of Leiria, Portugal</tspan></text>
+<text y="345.16" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">Stefania Colonnese, Sapienza University of Rome, Italy</tspan></text>
+<text y="361.12" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">Aladine Chetouani, Sorbonne Paris Nord University,</tspan></text>
+<text y="377.08" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="36">France</tspan></text>
 <text x="414" y="205" font-size="23" font-weight="700" fill="#2f566e">Important Dates</text>
-<text y="241" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Tutorial Proposals:</tspan><tspan x="533.07" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="261.92" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Tutorial Notifications:</tspan><tspan x="550.14" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="282.83" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Special Sessions Proposals:</tspan><tspan x="588.76" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="303.75" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Paper Submissions:</tspan><tspan x="538.55" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="324.66" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Paper Notifications:</tspan><tspan x="538.47" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="345.58" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Demo Submissions:</tspan><tspan x="538.18" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="366.49" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Demo Notifications:</tspan><tspan x="538.09" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="387.41" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Student Session Submissions:</tspan><tspan x="601.85" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text y="408.32" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Camera Ready Paper Submissions:</tspan><tspan x="630.02" fill="#b4532a" class="fill-in">DD Month 2027</tspan></text>
-<text x="36" y="451.69500000000016" font-size="23" font-weight="700" fill="#2f566e">Call for Papers</text>
-<text y="487.7" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">The 15</tspan><tspan x="74.12" font-size="7.75" dy="-4.5">th</tspan><tspan x="84.03" dy="4.5">European Conference on Visual Information Processing will be held in Paris, France, from 25 October to 28 October 2027,</tspan></text>
-<text y="504.16" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">hosted by Université Sorbonne Paris Nord; the first day will be dedicated to (one-day) tutorials. This edition marks the 20</tspan><tspan x="700.51" font-size="7.75" dy="-4.5">th</tspan></text>
-<text y="520.63" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">anniversary of the series, which began in 2008 at Université Paris 13, now Université Sorbonne Paris Nord. The conference will</tspan></text>
-<text y="537.09" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">bring together leading experts from academia and industry interested in visual information processing, applications and</tspan></text>
-<text y="553.56" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">performance assessment for all types of visual modalities. The program will feature lecture, poster and plenary sessions, as well</tspan></text>
-<text y="570.02" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">as tutorials and demo/industrial exhibitions.</tspan></text>
-<text y="588.49" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Topics of interest include, but are not limited to:</tspan></text>
-<text y="624.07" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Modalities:</tspan></text>
-<text y="639.2" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Conventional image and video</tspan></text>
-<text y="654.33" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Stereoscopic, multi-view and 360º image and video</tspan></text>
-<text y="669.46" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Light fields, point clouds, meshes and holography</tspan></text>
-<text y="684.59" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Medical imaging</tspan></text>
-<text y="699.72" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Multimodal perception (vision, language, audio, depth)</tspan></text>
-<text y="714.85" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Multi-spectral and hyper-spectral imaging</tspan></text>
-<text y="729.98" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Synthetic / simulated vision</tspan></text>
-<text y="745.11" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Thermal, event-based and other unconventional sensing</tspan></text>
-<text y="760.24" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="45">modalities</tspan></text>
-<text y="781.6" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Applications, Services, Architectures and Systems:</tspan></text>
-<text y="796.73" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Biometrics, forensics, trust and security</tspan></text>
-<text y="811.86" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Humans: face, body, pose, gesture, movement</tspan></text>
-<text y="826.99" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Augmented and virtual reality</tspan></text>
-<text y="842.12" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Gaming and broadcasting</tspan></text>
-<text y="857.25" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Medical, education, cultural and industry</tspan></text>
-<text y="872.38" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Drones and autonomous vehicles</tspan></text>
-<text y="887.51" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Autonomous navigation and perception in space systems</tspan></text>
-<text y="902.64" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Emerging applications, services, architectures and systems</tspan></text>
-<text y="624.07" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418" font-weight="700">Visual Information Processing Tasks:</tspan></text>
-<text y="639.2" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Sensing, representation, modelling and registration</tspan></text>
-<text y="654.33" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Computational vision modelling and processing</tspan></text>
-<text y="669.46" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Vision language modelling</tspan></text>
-<text y="684.59" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– 3D vision from sensors</tspan></text>
-<text y="699.72" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Visual anomaly detection</tspan></text>
-<text y="714.85" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Multimodal learning and cross-modal fusion</tspan></text>
-<text y="729.98" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Restoration, denoising and enhancement</tspan></text>
-<text y="745.11" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Detection, recognition, retrieval and classification</tspan></text>
-<text y="760.24" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Coding and transmission</tspan></text>
-<text y="775.37" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Analysis and understanding</tspan></text>
-<text y="790.5" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Efficient, scalable and distributed vision</tspan></text>
-<text y="805.63" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Synthesis, rendering and visualization</tspan></text>
-<text y="826.99" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418" font-weight="700">Performance Assessment:</tspan></text>
-<text y="842.12" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Subjective and objective quality</tspan></text>
-<text y="857.25" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Multimodal quality</tspan></text>
-<text y="872.38" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Quality of experience</tspan></text>
-<text y="887.51" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Emerging performance assessment methods</tspan></text>
-<text y="902.64" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Benchmarking for various visual tasks</tspan></text>
-<text y="917.77" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Robustness, generalization and bias analysis</tspan></text>
-<text y="932.9" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Explainability and transparency of visual systems</tspan></text>
-<text y="959.6" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Prospective authors are invited to submit full-length papers, with a maximum of 6 pages of technical content, figures, and</tspan></text>
-<text y="976.07" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">references, through the submission system (page 6 should contain only references). Submitted papers will undergo a double-blind</tspan></text>
-<text y="992.53" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">review process. Accepted papers will be presented in a lecture or poster session. Regular papers presented at the conference will</tspan></text>
-<text y="1009" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">be included in the conference proceedings. EUVIP 2027 will recognize outstanding contributions with the Best Paper Award, as</tspan></text>
-<text y="1025.46" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">well as the Best Student Paper Award and the Student Demo Award.</tspan></text>
+<text y="241" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Tutorial Proposals:</tspan><tspan x="533.07">1 March 2027</tspan></text>
+<text y="260.74" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Tutorial Notifications:</tspan><tspan x="550.14">8 March 2027</tspan></text>
+<text y="280.48" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Special Sessions Proposals:</tspan><tspan x="588.76">1 April 2027</tspan></text>
+<text y="300.22" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Special Sessions Notifications:</tspan><tspan x="605.83">8 April 2027</tspan></text>
+<text y="319.96" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Paper Submissions:</tspan><tspan x="538.55">5 May 2027</tspan></text>
+<text y="339.7" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Paper Notifications:</tspan><tspan x="538.47">10 June 2027</tspan></text>
+<text y="359.44" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Demo Submissions:</tspan><tspan x="538.18">17 June 2027</tspan></text>
+<text y="379.18" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Demo Notifications:</tspan><tspan x="538.09">24 June 2027</tspan></text>
+<text y="398.92" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Student Session Submissions:</tspan><tspan x="601.85">17 June 2027</tspan></text>
+<text y="418.66" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Student Session Notifications:</tspan><tspan x="601.76">30 June 2027</tspan></text>
+<text y="438.4" font-size="13.5" font-weight="400" fill="#1f2a33"><tspan x="414" font-weight="700">Camera Ready Paper Submissions:</tspan><tspan x="630.02">5 July 2027</tspan></text>
+<text x="36" y="479.9000000000001" font-size="23" font-weight="700" fill="#2f566e">Call for Papers</text>
+<text y="515.9" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">The 15</tspan><tspan x="74.12" font-size="7.75" dy="-4.5">th</tspan><tspan x="84.03" dy="4.5">European Conference on Visual Information Processing will be held in Paris, France, from 25 October to 28 October 2027,</tspan></text>
+<text y="531.44" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">hosted by Université Sorbonne Paris Nord; the first day will be dedicated to (one-day) tutorials. This edition marks the 20</tspan><tspan x="700.51" font-size="7.75" dy="-4.5">th</tspan></text>
+<text y="546.98" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">anniversary of the series, which began in 2008 at Université Paris 13, now Université Sorbonne Paris Nord. The conference will</tspan></text>
+<text y="562.52" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">bring together leading experts from academia and industry interested in visual information processing, applications and</tspan></text>
+<text y="578.06" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">performance assessment for all types of visual modalities. The program will feature lecture, poster and plenary sessions, as well</tspan></text>
+<text y="593.6" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">as tutorials and demo/industrial exhibitions.</tspan></text>
+<text y="611.14" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Topics of interest include, but are not limited to:</tspan></text>
+<text y="645.4" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Modalities:</tspan></text>
+<text y="659.68" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Conventional image and video</tspan></text>
+<text y="673.96" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Stereoscopic, multi-view and 360º image and video</tspan></text>
+<text y="688.24" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Light fields, point clouds, meshes and holography</tspan></text>
+<text y="702.52" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Medical imaging</tspan></text>
+<text y="716.8" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Multimodal perception (vision, language, audio, depth)</tspan></text>
+<text y="731.08" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Multi-spectral and hyper-spectral imaging</tspan></text>
+<text y="745.36" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Synthetic / simulated vision</tspan></text>
+<text y="759.64" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Thermal, event-based and other unconventional sensing</tspan></text>
+<text y="773.92" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="45">modalities</tspan></text>
+<text y="794.08" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Applications, Services, Architectures and Systems:</tspan></text>
+<text y="808.36" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Biometrics, forensics, trust and security</tspan></text>
+<text y="822.64" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Humans: face, body, pose, gesture, movement</tspan></text>
+<text y="836.92" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Augmented and virtual reality</tspan></text>
+<text y="851.2" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Gaming and broadcasting</tspan></text>
+<text y="865.48" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Medical, education, cultural and industry</tspan></text>
+<text y="879.76" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Drones and autonomous vehicles</tspan></text>
+<text y="894.04" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Autonomous navigation and perception in space systems</tspan></text>
+<text y="908.32" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="36">– Emerging applications, services, architectures and systems</tspan></text>
+<text y="645.4" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418" font-weight="700">Visual Information Processing Tasks:</tspan></text>
+<text y="659.68" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Sensing, representation, modelling and registration</tspan></text>
+<text y="673.96" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Computational vision modelling and processing</tspan></text>
+<text y="688.24" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Vision language modelling</tspan></text>
+<text y="702.52" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– 3D vision from sensors</tspan></text>
+<text y="716.8" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Visual anomaly detection</tspan></text>
+<text y="731.08" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Multimodal learning and cross-modal fusion</tspan></text>
+<text y="745.36" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Restoration, denoising and enhancement</tspan></text>
+<text y="759.64" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Detection, recognition, retrieval and classification</tspan></text>
+<text y="773.92" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Coding and transmission</tspan></text>
+<text y="788.2" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Analysis and understanding</tspan></text>
+<text y="802.48" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Efficient, scalable and distributed vision</tspan></text>
+<text y="816.76" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Synthesis, rendering and visualization</tspan></text>
+<text y="836.92" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418" font-weight="700">Performance Assessment:</tspan></text>
+<text y="851.2" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Subjective and objective quality</tspan></text>
+<text y="865.48" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Multimodal quality</tspan></text>
+<text y="879.76" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Quality of experience</tspan></text>
+<text y="894.04" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Emerging performance assessment methods</tspan></text>
+<text y="908.32" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Benchmarking for various visual tasks</tspan></text>
+<text y="922.6" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Robustness, generalization and bias analysis</tspan></text>
+<text y="936.88" font-size="12" font-weight="400" fill="#1f2a33"><tspan x="418">– Explainability and transparency of visual systems</tspan></text>
+<text y="962.08" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">Prospective authors are invited to submit full-length papers, with a maximum of 6 pages of technical content, figures, and</tspan></text>
+<text y="977.62" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">references, through the submission system (page 6 should contain only references). Submitted papers will undergo a double-blind</tspan></text>
+<text y="993.16" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">review process. Accepted papers will be presented in a lecture or poster session. Regular papers presented at the conference will</tspan></text>
+<text y="1008.7" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">be included in the conference proceedings. EUVIP 2027 will recognize outstanding contributions with the Best Paper Award, as</tspan></text>
+<text y="1024.24" font-size="12.5" font-weight="400" fill="#1f2a33"><tspan x="36">well as the Best Student Paper Award and the Student Demo Award.</tspan></text>
 <text y="1071" font-size="13" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">More information:</tspan><tspan x="144.77">https://mtliba.github.io/euvip2027</tspan></text>
 <text y="1089" font-size="13" font-weight="400" fill="#1f2a33"><tspan x="36" font-weight="700">Contact email:</tspan><tspan x="123.89" fill="#b4532a" class="fill-in">contact email</tspan></text>
 <text x="450" y="1078.5" font-size="10" text-anchor="middle" fill="#b4532a" class="fill-in">Host logo</text>

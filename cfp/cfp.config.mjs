@@ -27,6 +27,7 @@ export default {
 
   // Technical co-sponsor logos beside the dates (e.g. an IEEE section, EURASIP): files in this folder.
   coSponsorLogos: [], // e.g. ['logos/ieee-section.png', 'logos/eurasip.png']
+  coSponsorPlaceholders: false, // no empty boxes at the top while there are no co-sponsors
 
   // Host and sponsor logos, bottom right: files in this folder.
   sponsorLogos: ['logos/uspn.png', 'logos/institut-galilee.png'], // official colour logos (univ-spn.fr, galilee.univ-spn.fr)

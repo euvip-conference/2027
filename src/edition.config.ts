@@ -22,7 +22,7 @@ const edition: EditionConfig = {
 
   siteUrl: 'https://mtliba.github.io/euvip2027',
   seriesUrl: 'https://mtliba.github.io/euvip-hub',
-  contactEmail: '',
+  contactEmail: 'euvip@sorbonne-paris-nord.fr',
   socials: [], // e.g. [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/...' }]
 
   links: {

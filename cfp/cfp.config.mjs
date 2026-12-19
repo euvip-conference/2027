@@ -29,7 +29,7 @@ export default {
   coSponsorLogos: [], // e.g. ['logos/ieee-section.png', 'logos/eurasip.png']
 
   // Host and sponsor logos, bottom right: files in this folder.
-  sponsorLogos: [], // e.g. ['logos/host.svg', 'logos/sponsor.png']
+  sponsorLogos: ['logos/uspn.png', 'logos/institut-galilee.png'], // official colour logos (univ-spn.fr, galilee.univ-spn.fr)
 
   // Review both paragraphs each year (page limit, review process, awards).
   intro:

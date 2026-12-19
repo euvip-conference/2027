@@ -5,6 +5,16 @@ import type { SponsorPackage, SponsorTier } from '@/lib/types'
  * Tier icons available: /brand/sponsors-platinum.png, -gold, -silver, -bronze.
  */
 export const sponsorTiers: SponsorTier[] = [
+  {
+    tier: 'HOSTED BY',
+    background: 'bg-white',
+    logoHeight: 'h-10 md:h-12',
+    columns: 'grid-cols-1 sm:grid-cols-2',
+    sponsors: [
+      { name: 'Université Sorbonne Paris Nord', logo: '/media/sponsors/uspn.png', href: 'https://www.univ-spn.fr/' },
+      { name: 'Institut Galilée', logo: '/media/sponsors/institut-galilee.png', href: 'https://galilee.univ-spn.fr/' },
+    ],
+  },
   // {
   //   tier: 'PLATINUM',
   //   icon: '/brand/sponsors-platinum.png',

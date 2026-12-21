@@ -20,8 +20,8 @@ const edition: EditionConfig = {
   hosts: [{ label: 'Université Sorbonne Paris Nord', href: 'https://www.univ-spn.fr/' }],
   venue: null, // e.g. { name: '...', place: 'City, Country', description: '...', mapQuery: '...' }
 
-  siteUrl: 'https://mtliba.github.io/euvip2027',
-  seriesUrl: 'https://mtliba.github.io/euvip-hub',
+  siteUrl: 'https://euvip.org/2027',
+  seriesUrl: 'https://euvip.org',
   contactEmail: 'euvip@sorbonne-paris-nord.fr',
   socials: [], // e.g. [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/...' }]
 

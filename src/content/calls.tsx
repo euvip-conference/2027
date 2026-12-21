@@ -30,6 +30,16 @@ const mail = (subject: string) => (
   </a>
 )
 
+/**
+ * Required by Microsoft CMT, word for word, as plain text, on a page whose URL is given in the CMT
+ * conference request (https://euvip.org/2027/information/paper-submission/). Shown there and under
+ * the Call for Papers. Do not edit.
+ */
+export const cmtAcknowledgment =
+  'The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was ' +
+  'provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for ' +
+  'software development and support.'
+
 const submissionSystem = site.links.submission ? (
   <a href={site.links.submission} target="_blank" rel="noreferrer" className="font-bold hover:underline">
     {site.links.submission}
@@ -54,14 +64,17 @@ export const calls: Call[] = [
     sections: topics,
     dates: datesFor('Paper Submissions', 'Paper Notifications', 'Camera Ready Paper Submissions'),
     footer: (
-      <p>
-        Prospective authors are invited to submit full-length papers, with a maximum of 6 pages of technical content,
-        figures, and references, through {submissionSystem} (page 6 should contain only references). Submitted papers will
-        undergo a double-blind review process. Accepted papers will be presented in a lecture or poster session. Regular
-        papers presented at the conference will be included in the conference proceedings. {ed} will recognize
-        outstanding contributions with the Best Paper Award, as well as the Best Student Paper Award and the Student Demo
-        Award.
-      </p>
+      <>
+        <p>
+          Prospective authors are invited to submit full-length papers, with a maximum of 6 pages of technical content,
+          figures, and references, through {submissionSystem} (page 6 should contain only references). Submitted papers
+          will undergo a double-blind review process. Accepted papers will be presented in a lecture or poster session.
+          Regular papers presented at the conference will be included in the conference proceedings. {ed} will recognize
+          outstanding contributions with the Best Paper Award, as well as the Best Student Paper Award and the Student
+          Demo Award.
+        </p>
+        <p>{cmtAcknowledgment}</p>
+      </>
     ),
   },
   {

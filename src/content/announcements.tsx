@@ -1,11 +1,12 @@
 import type { Announcement } from '@/lib/types'
-// import { boardLink } from '@/components/Announcements'
+import { boardLink } from '@/components/Announcements'
+import { asset } from '@/lib/site' // internal links need the site's base path
 
 /**
  * Home-page news, any order (sorted newest first on the page).
  *
  * Simple line:
- *   { date: '2027-02-16', body: <>The <a className={boardLink} href="/calls/#papers">Call for Papers</a> is out.</> }
+ *   { date: '2027-02-16', body: <>The <a className={boardLink} href={asset('/calls/#papers')}>Call for Papers</a> is out.</> }
  *
  * Sponsor / partner with logo and a collapsible description:
  *   {
@@ -16,6 +17,22 @@ import type { Announcement } from '@/lib/types'
  *   }
  */
 export const announcements: Announcement[] = [
+  {
+    date: '2026-12-21',
+    body: (
+      <>
+        EUVIP 2027 will take place on 18–21 October 2027. The{' '}
+        <a className={boardLink} href={asset('/calls/#papers')}>
+          Call for Papers
+        </a>{' '}
+        is out, together with the{' '}
+        <a className={boardLink} href={asset('/calls/')}>
+          calls
+        </a>{' '}
+        for tutorials, special sessions, demos, the student session and project dissemination papers.
+      </>
+    ),
+  },
   {
     date: '2026-12-04',
     body: (

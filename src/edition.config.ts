@@ -13,8 +13,8 @@ const edition: EditionConfig = {
   country: 'France',
   anniversary: 20, // the series began in 2008 (VISPA, Université Paris 13): 2027 is its 20th year
 
-  startDate: '2027-10-25', // Monday
-  endDate: '2027-10-28', // Thursday
+  startDate: '2027-10-18', // Monday
+  endDate: '2027-10-21', // Thursday
   localTimeLabel: 'local time (Paris)',
 
   hosts: [{ label: 'Université Sorbonne Paris Nord', href: 'https://www.univ-spn.fr/' }],

@@ -111,7 +111,7 @@ function FocusCard({ call, onBack }: { call: Call; onBack: () => void }) {
         <div className="px-6 pt-2 pb-6" />
       )}
 
-      {call.footer ? <div className="px-6 pb-8 text-lg opacity-90">{call.footer}</div> : null}
+      {call.footer ? <div className="space-y-4 px-6 pb-8 text-lg opacity-90">{call.footer}</div> : null}
     </div>
   )
 }

@@ -28,7 +28,7 @@ export default async function AuthorsPage({ params }: { params: Promise<{ slug: 
     <>
       <PageBanner title={page.title} image={site.banners.authors} />
       <div className="mx-auto w-full max-w-7xl px-6 py-10 md:px-8">
-        {page.body ? <Prose className="max-w-4xl">{page.body}</Prose> : <TBA />}
+        {page.body ? <Prose>{page.body}</Prose> : <TBA />}
       </div>
     </>
   )

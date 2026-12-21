@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EUVIP 2027 email signature</title>
+<style>
+  body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f3a4d; max-width: 760px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; margin: 0 0 6px } h2 { font-size: 15px; margin: 0 0 10px }
+  section { border: 1px solid #d3e0e9; border-radius: 6px; padding: 18px; margin: 22px 0 }
+  .sig { margin-bottom: 12px }
+  button { font: inherit; background: #2f5470; color: #fff; border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer }
+  button.done { background: #a37d22 }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; background: #f3f6f8; padding: 10px }
+  ol { padding-left: 20px } li { margin: 4px 0 }
+</style>
+</head>
+<body>
+<h1>EUVIP 2027 email signature</h1>
+<p>The banner links to <a href="https://euvip.org/2027/">euvip.org/2027</a>. Press <b>Copy signature</b>, then paste it into your email signature.</p>
+<section>
+  <h2>Light</h2>
+  <div class="sig" id="sig-light"><a href="https://euvip.org/2027/"><img src="https://euvip.org/2027/media/email/EUVIP2027-email-banner.png?v=7651fe7e" width="480" height="160" alt="EUVIP 2027, 18–21 October 2027 · Paris, France. Hosted by Université Sorbonne Paris Nord" style="display:block;border:0;width:480px;max-width:100%;height:auto"></a></div>
+  <button type="button" data-copy="sig-light">Copy signature</button>
+  <details><summary>HTML</summary><pre>&lt;a href="https://euvip.org/2027/"&gt;&lt;img src="https://euvip.org/2027/media/email/EUVIP2027-email-banner.png?v=7651fe7e" width="480" height="160" alt="EUVIP 2027, 18–21 October 2027 · Paris, France. Hosted by Université Sorbonne Paris Nord" style="display:block;border:0;width:480px;max-width:100%;height:auto"&gt;&lt;/a&gt;</pre></details>
+</section>
+<section>
+  <h2>Dark (slate)</h2>
+  <div class="sig" id="sig-slate"><a href="https://euvip.org/2027/"><img src="https://euvip.org/2027/media/email/EUVIP2027-email-banner-slate.png?v=1c3e63cf" width="480" height="160" alt="EUVIP 2027, 18–21 October 2027 · Paris, France. Hosted by Université Sorbonne Paris Nord" style="display:block;border:0;width:480px;max-width:100%;height:auto"></a></div>
+  <button type="button" data-copy="sig-slate">Copy signature</button>
+  <details><summary>HTML</summary><pre>&lt;a href="https://euvip.org/2027/"&gt;&lt;img src="https://euvip.org/2027/media/email/EUVIP2027-email-banner-slate.png?v=1c3e63cf" width="480" height="160" alt="EUVIP 2027, 18–21 October 2027 · Paris, France. Hosted by Université Sorbonne Paris Nord" style="display:block;border:0;width:480px;max-width:100%;height:auto"&gt;&lt;/a&gt;</pre></details>
+</section>
+<h2>Where to paste it</h2>
+<ol>
+  <li><b>Gmail</b>: Settings (gear) → See all settings → General → Signature → Create new, paste, then Save changes at the bottom.</li>
+  <li><b>Outlook</b>: Settings → Mail → Compose and reply (or File → Options → Mail → Signatures), paste, Save.</li>
+  <li><b>Apple Mail</b>: Mail → Settings → Signatures, untick "Always match my default message font", paste.</li>
+</ol>
+<p>If your mail app pastes only text, use the <b>HTML</b> code under the banner, or insert the image by its address and link it to the website.</p>
+<script>
+  for (const b of document.querySelectorAll('button[data-copy]')) b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copy)
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([el.innerHTML], { type: 'text/html' }), 'text/plain': new Blob(['https://euvip.org/2027/'], { type: 'text/plain' }) })])
+    } catch {
+      const r = document.createRange(); r.selectNode(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges()
+    }
+    b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy signature'; b.classList.remove('done') }, 2000)
+  })
+</script>
+</body>
+</html>

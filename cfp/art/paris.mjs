@@ -73,6 +73,41 @@ function haussmann(w, floors, { windows = true, seed = 1, roofH = 9, floorH = 9,
 /** Butte Montmartre: 240 wide, 50 high, centred on x = 0. */
 const hill = () => ({ body: 'M-118 0C-68 -10 -48 -44 0 -50C48 -44 68 -10 122 0Z' })
 
+/**
+ * Montmartre: the butte covered with houses climbing to the top, leaving the summit free for
+ * Sacré-Cœur. Same footprint as hill(): 240 wide, about 50 high, centred on x = 0.
+ */
+function montmartre() {
+  // the hill() outline, sampled: cubic from (-118, 0) to (0, -50), mirrored on the right
+  const top = (x) => {
+    const half = x < 0 ? [[-118, 0], [-68, -10], [-48, -44], [0, -50]] : [[122, 0], [68, -10], [48, -44], [0, -50]]
+    let best = 0, bd = 1e9
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60, u = 1 - t
+      const bx = u ** 3 * half[0][0] + 3 * u * u * t * half[1][0] + 3 * u * t * t * half[2][0] + t ** 3 * half[3][0]
+      const by = u ** 3 * half[0][1] + 3 * u * u * t * half[1][1] + 3 * u * t * t * half[2][1] + t ** 3 * half[3][1]
+      if (Math.abs(bx - x) < bd) { bd = Math.abs(bx - x); best = by }
+    }
+    return best
+  }
+  let d = hill().body
+  const r = (k) => (Math.sin(k * 12.9898) * 43758.5453) % 1
+  for (let x = -104, i = 0; x < 104; i++) {
+    const w = 8 + Math.abs(r(i + 1)) * 6
+    const cx = x + w / 2
+    if (Math.abs(cx) > 26) {
+      const ground = top(cx) + 3
+      // low on the west slope, which runs under the banner text
+      const h = cx < 0 ? 2.5 + Math.abs(r(i + 7)) * 2.5 : 5 + Math.abs(r(i + 7)) * 6
+      d += rect(x, ground - h, w, h + 4)
+      d += `M${f(x - 0.4)} ${f(ground - h)}L${f(x + 1.6)} ${f(ground - h - 3)}H${f(x + w - 1.6)}L${f(x + w + 0.4)} ${f(ground - h)}Z`
+      if (cx > 0 && Math.abs(r(i + 3)) > 0.5) d += rect(x + w * 0.6, ground - h - 4.6, 1.8, 2.4)
+    }
+    x += w + 0.6
+  }
+  return { body: d }
+}
+
 /** Sacré-Cœur, centred on x = 0, standing on y = 0. */
 function sacreCoeur() {
   let d = rect(-27, -15, 54, 16) + rect(-9, -27, 18, 13)
@@ -119,13 +154,16 @@ function invalides() {
  * Dôme des Invalides with its gilded dome, lantern and spire (the gold parts are returned apart).
  * Church front with pediment, colonnaded drum, attic, ribbed dome. Centred on x = 0, about 102 high.
  */
-function domeDesInvalides() {
-  let d = rect(-34, -24, 68, 24) + rect(-15, -32, 30, 32) + 'M-16.5 -32L0 -39L16.5 -32Z'
+function domeDesInvalides({ front = true } = {}) {
+  // front = false: seen from the north, the church front is hidden behind the Hôtel des Invalides
+  let d = front ? rect(-34, -24, 68, 24) + rect(-15, -32, 30, 32) + 'M-16.5 -32L0 -39L16.5 -32Z' : rect(-20, -37, 40, 37)
   d += rect(-18, -51, 36, 15) + rect(-15.5, -56, 31, 5.2) // drum and attic
   let light = ''
   for (let x = -14.5; x <= 14.6; x += 3.625) light += rect(x - 0.55, -49.2, 1.1, 10.5) // drum columns
-  for (const x of [-27, -21, 19, 25]) light += rect(x, -19, 2.4, 9) // church windows
-  light += 'M-2.4 0V-9A2.4 2.4 0 0 1 2.4 -9V0Z' + rect(-12, -28, 24, 0.6) // door, cornice
+  if (front) {
+    for (const x of [-27, -21, 19, 25]) light += rect(x, -19, 2.4, 9) // church windows
+    light += 'M-2.4 0V-9A2.4 2.4 0 0 1 2.4 -9V0Z' + rect(-12, -28, 24, 0.6) // door, cornice
+  }
   const gold =
     'M-14.5 -55.6C-14.5 -70 -7.5 -79.5 0 -80.5C7.5 -79.5 14.5 -70 14.5 -55.6Z' + // dome
     rect(-2.7, -88, 5.4, 7.6) + 'M-3.3 -88Q0 -92 3.3 -88Z' + // lantern
@@ -134,6 +172,49 @@ function domeDesInvalides() {
   for (const k of [-10.5, -6, -2, 2, 6, 10.5]) ribs += `M${k} -56Q${f(k * 0.82)} -71 0 -80`
   ribs += 'M-14 -60h28M-13.2 -64h26.4'
   return { body: d, light, gold, goldStroke: ribs }
+}
+
+/**
+ * Les Invalides seen from the north, as from Pont Alexandre III across the esplanade: the long north
+ * front of the Hôtel des Invalides (arcaded ground floor, two storeys, mansard with dormers, corner
+ * pavilions, tall central pavilion with its arched top) and the gilded Dôme rising behind it.
+ * Centred on x = 0, `w` wide, about 103 high.
+ */
+function invalidesFromNorth(w = 130) {
+  const hw = w / 2, h = 19, roofH = 6.5, top = -h - 1.4
+  // main front: walls, cornice, mansard
+  let d = rect(-hw, -h, w, h) + rect(-hw - 0.8, top, w + 1.6, 1.4)
+  d += `M${f(-hw + 0.4)} ${top}L${f(-hw + 3.6)} ${f(top - roofH)}H${f(hw - 3.6)}L${f(hw - 0.4)} ${top}Z`
+  // dormers along the mansard (the trophies of arms read as pointed tops)
+  for (let x = -hw + 8; x < hw - 7; x += 6.4) {
+    if (Math.abs(x) < 13) continue
+    d += `M${f(x - 1.5)} ${f(top - 1)}V${f(top - 4.4)}L${f(x)} ${f(top - 6.6)}L${f(x + 1.5)} ${f(top - 4.4)}V${f(top - 1)}Z`
+  }
+  // corner pavilions, a little taller, with their own hipped roofs
+  for (const x0 of [-hw - 1, hw - 11]) {
+    d += rect(x0, -h - 3, 12, h + 3) + rect(x0 - 0.6, -h - 4.4, 13.2, 1.4)
+    d += `M${f(x0 - 0.2)} ${f(-h - 4.4)}L${f(x0 + 3)} ${f(-h - 11)}H${f(x0 + 9)}L${f(x0 + 12.2)} ${f(-h - 4.4)}Z`
+  }
+  // central pavilion: rises above the roof, crowned by a round arch with trophies
+  d += rect(-11, -h - 10, 22, h + 10) + rect(-11.8, -h - 11.4, 23.6, 1.4)
+  d += `M-11.8 ${-h - 11.4}Q0 ${-h - 22} 11.8 ${-h - 11.4}Z`
+  for (const x of [-11.6, 11.6]) d += rect(x - 0.9, -h - 14.6, 1.8, 3.4)
+  // windows: arcaded ground floor, two storeys above
+  let light = ''
+  const cols = Math.floor((w - 24) / 5.6)
+  const step = (w - 24) / cols
+  for (let c = 0; c < cols; c++) {
+    const x = -hw + 12 + step * (c + 0.5)
+    if (Math.abs(x) < 12.5) continue
+    light += `M${f(x - 1.3)} 0V-4.6A1.3 1.3 0 0 1 ${f(x + 1.3)} -4.6V0Z`
+    light += rect(x - 1.1, -12.4, 2.2, 3.8) + rect(x - 1, -17.4, 2, 3.2)
+  }
+  for (const xc of [-hw + 5, hw - 5]) for (const dx of [-2.6, 2.6]) light += rect(xc + dx - 1, -12.4, 2, 3.8) + rect(xc + dx - 1, -17.6, 2, 3.4)
+  light += rect(-hw, -7.2, w, 0.5) // string course over the arcade
+  // the great arched portal with Louis XIV's relief in the lunette above it
+  light += 'M-4 0V-14A4 4 0 0 1 4 -14V0Z' + 'M-6.6 -21.2A6.6 6.6 0 0 1 6.6 -21.2Z'
+  const dome = domeDesInvalides({ front: false })
+  return { body: dome.body + d, light: dome.light + light, gold: dome.gold, goldStroke: dome.goldStroke }
 }
 
 /**
@@ -296,9 +377,11 @@ function scene() {
     const g = (inner) => `<g transform="translate(${f(x)} ${f(y)})${k === 1 ? '' : ` scale(${k})`}">${inner}</g>`
     if (el.body) layers[tone].push(g(`<path d="${el.body}"/>`))
     if (el.evenodd) layers[tone].push(g(`<path fill-rule="evenodd" d="${el.evenodd}"/>`))
-    if (el.shade) layers.shade.push(g(`<path d="${el.shade}"/>`))
-    if (el.light) (el.gold && tone === 'back' ? layers.backGold : layers.light).push(g(`<path${el.gold && tone === 'back' ? ` fill="${TONES.light}"` : ''} d="${el.light}"/>`))
-    if (el.stroke) layers.stroke.push(g(`<path d="${el.stroke}"/>`))
+    // details of a back landmark stay with it, under everything in front
+    const backDetail = tone === 'back'
+    if (el.shade && !backDetail) layers.shade.push(g(`<path d="${el.shade}"/>`))
+    if (el.light) (backDetail ? layers.backGold : layers.light).push(g(`<path${backDetail ? ` fill="${TONES.light}"` : ''} d="${el.light}"/>`))
+    if (el.stroke) (backDetail ? layers.backGold : layers.stroke).push(g(`<path${backDetail ? ` fill="none" stroke="${TONES.light}" stroke-width="0.45" opacity="0.8"` : ''} d="${el.stroke}"/>`))
     if (el.gold) layers[`${tone}Gold`].push(g(`<path fill="${TONES.gold}" d="${el.gold}"/>`))
     if (el.over) layers.over.push(g(`<path fill="${TONES.front}" d="${el.over}"/>`))
     if (el.overLight) layers.over.push(g(`<path fill="${TONES.light}" d="${el.overLight}"/>`))
@@ -357,42 +440,52 @@ export function skyline() {
 
 /**
  * Email banner scene, 600×200. Text sits on the left (x < 318, y < 154): there only low rooftops
- * and quay trees. Landmarks gather on the right; the Seine, a quay and a bridge run along the bottom.
+ * and quay trees. Landmarks gather on the right: Sacré-Cœur, Notre-Dame, Les Invalides with its
+ * gilded Dôme behind Pont Alexandre III, the Eiffel Tower, the Arc de Triomphe and the Panthéon.
  */
 export function banner() {
   const W = 600, H = 200, Q = 178 // quay top
   const { layers, put } = scene()
-  // back: distant roofs all along, Montmartre with Sacré-Cœur, Notre-Dame, Invalides
+  // back: distant roofs all along, kept low under the text
   let x = -4
   let i = 0
   while (x < W) {
     const w = 22 + ((i * 37) % 17)
-    const low = x < 318 // keep the roofs under the text low
+    const low = x < 318
     put(haussmann(w, low ? 1 + (i % 2) : 2 + (i % 2), { windows: false, seed: 60 + i, roofH: low ? 5 : 6, floorH: low ? 6 : 7 }), 'back', x, Q, 1)
     x += w
     i++
   }
-  put(hill(), 'back', 360, Q, 0.95)
-  put(sacreCoeur(), 'back', 360, Q - 46, 0.95)
-  put(notreDame(), 'back', 404, Q, 0.98)
-  put(domeDesInvalides(), 'back', 556, Q, 0.9)
-  // front: Haussmann rows either side of the tower, Arc de Triomphe on the right
-  x = 322
-  ;[[30, 5, { cupola: 'left' }], [34, 6, {}], [26, 5, { roofH: 7 }], [32, 6, {}], [26, 5, { cupola: 'right' }]].forEach(([w, fl, o], j) => {
-    put(haussmann(w, fl, { seed: 80 + j, floorH: 8.2, ...o }), 'front', x, Q)
+  put(montmartre(), 'back', 340, Q, 0.72)
+  put(sacreCoeur(), 'back', 340, Q - 29, 0.92)
+  put(notreDame(), 'back', 410, Q, 0.98)
+  put(pantheon(), 'back', 578, Q, 0.62)
+  // behind the bridge, on its axis: Les Invalides with the gilded Dôme (instead of a Haussmann row)
+  const br = pontAlexandre(124, H - Q - 2)
+  const BX = 318, BC = BX + br.width / 2
+  put(invalidesFromNorth(124), 'front', BC, Q, 0.86)
+  // front: Haussmann rows around the tower, Arc de Triomphe on the right
+  x = 462
+  ;[[30, 6, {}], [30, 5, { cupola: 'right' }]].forEach(([w, fl, o], j) => {
+    put(haussmann(w, fl, { seed: 83 + j, floorH: 8.2, ...o }), 'front', x, Q)
     x += w
   })
   put(haussmann(26, 5, { seed: 90, floorH: 8.2 }), 'front', 522, Q)
   put(arcDeTriomphe(), 'front', 556, Q, 0.82)
-  put(eiffel(166), 'front', 497, Q)
+  // the Eiffel Tower stands in front of the rows: drawn over their windows
+  const et = eiffel(166)
+  layers.over.push(
+    `<g transform="translate(497 ${Q})"><path fill="none" stroke="${TONES.light}" stroke-width="2.2" stroke-linejoin="round" d="${et.evenodd}"/>` +
+      `<path fill="${TONES.front}" fill-rule="evenodd" d="${et.evenodd}"/>` +
+      `<path fill="none" stroke="${TONES.light}" stroke-width="0.45" opacity="0.8" d="${et.stroke}"/></g>`,
+  )
   // quay plane trees along the left (under the text)
   for (let t = 0; t < 15; t++) put(tree(t), 'front', 10 + t * 21 + ((t * 7) % 5), Q - 0.5, 0.9 + ((t * 13) % 5) / 30)
   // quay wall, water, bridge
   layers.front.push(`<path d="M0 ${Q}h${W}v6h${-W}Z"/>`)
   layers.light.push(`<path d="M0 ${Q + 1.2}h${W}v0.6h${-W}Z"/>`)
   layers.water.push(`<rect x="0" y="${Q + 6}" width="${W}" height="${H - Q - 6}" fill="${TONES.water}"/>`)
-  const br = pontAlexandre(124, H - Q - 2)
-  put(br, 'front', 318, Q + 2)
+  put(br, 'front', BX, Q + 2)
   let rip = ''
   for (let r = 0; r < 28; r++) {
     const rx = (r * 53) % W, ry = Q + 10 + ((r * 7) % 4) * 2.6, rw = 6 + ((r * 11) % 14)

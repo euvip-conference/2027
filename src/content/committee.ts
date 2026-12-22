@@ -6,7 +6,8 @@ import type { CommitteeGroup } from '@/lib/types'
  *     imageUrl: '/media/committee/JaneDoe.jpg', link: 'https://...' }
  * A group with no members shows "To be announced soon."
  */
-// From "EUVIP 2027 committee - 05Dec2026.xlsx" (no e-mail addresses on the public site).
+// From "EUVIP 2027 committee - 05Dec2026.xlsx" (no e-mail addresses on the public site),
+// plus Ahmed Taha and Mohamed Amine Kerkouri, added on 22 Dec 2026.
 export const committee: CommitteeGroup[] = [
   {
     title: 'General Chairs',
@@ -46,8 +47,8 @@ export const committee: CommitteeGroup[] = [
   {
     title: 'Publication Chairs',
     members: [
-      // TODO: affiliation and country (left blank in the committee sheet)
-      { firstName: 'Marouane', lastName: 'Tliba', organization: '', country: '', imageUrl: '' },
+      { firstName: 'Marouane', lastName: 'Tliba', organization: 'University of Limoges and L2TI, Sorbonne Paris Nord University', country: 'France', imageUrl: '' },
+      { firstName: 'Ahmed', lastName: 'Taha', organization: 'University of Luxembourg', country: 'Luxembourg', imageUrl: '' },
       { firstName: 'Caroline', lastName: 'Conti', organization: 'Instituto Universitário de Lisboa (ISCTE-IUL)', country: 'Portugal', imageUrl: '' },
     ],
   },
@@ -73,6 +74,7 @@ export const committee: CommitteeGroup[] = [
     members: [
       { firstName: 'Joaquin', lastName: 'Olivares', organization: 'University of Cordoba', country: 'Spain', imageUrl: '' },
       { firstName: 'Chouaib', lastName: 'Harik', organization: 'SINTEF Industry, Raufoss', country: 'Norway', imageUrl: '' },
+      { firstName: 'Mohamed-Amine', lastName: 'Kerkouri', organization: 'F-Initiatives', country: 'France', imageUrl: '' },
     ],
   },
   {

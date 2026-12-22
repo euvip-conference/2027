@@ -60,6 +60,8 @@ export type EditionConfig = {
     image: string
     credit: MediaCredit | null
   }
+  /** Link-preview picture (1200×630 PNG in /public) for chat apps and social networks. Empty = hero image or logo. */
+  shareImage?: string
   /** Turn pages on or off. A disabled page disappears from the menu and the sitemap. */
   pages: {
     committee: boolean

@@ -36,6 +36,7 @@ const edition: EditionConfig = {
     image: '/media/hero.jpg', // also used as the video poster
     credit: null, // { label: '©Photographer', href: 'https://source', title: 'Source title' }
   },
+  shareImage: '/media/social/EUVIP2027-share.png', // link preview in chat apps (npm run email-banner writes it)
 
   pages: {
     committee: true,

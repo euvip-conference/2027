@@ -17,6 +17,11 @@ const roboto = Roboto({
 const title = `${site.shortName} - ${site.city}`
 const description = `${site.fullTitle} (${site.shortName}), ${site.dateLine}, ${site.place}.`
 
+// Picture shown beside a link to the site in chat apps and on social networks (not the video still).
+const shareImage = site.shareImage
+  ? [{ url: site.shareImage, width: 1200, height: 630, alt: title }]
+  : [{ url: site.hero.image || '/brand/logo.png' }]
+
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: { default: title, template: `%s | ${site.shortName}` },
@@ -29,9 +34,9 @@ export const metadata: Metadata = {
     siteName: site.shortName,
     title,
     description,
-    images: [{ url: site.hero.image || '/brand/logo.png' }],
+    images: shareImage,
   },
-  twitter: { card: 'summary', title, description, images: [site.hero.image || '/brand/logo.png'] },
+  twitter: { card: site.shareImage ? 'summary_large_image' : 'summary', title, description, images: [shareImage[0].url] },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -32,8 +32,8 @@ const edition: EditionConfig = {
   },
 
   hero: {
-    video: '', // '/media/hero.mp4' — short loop, muted, ~10–30 s, 1920×1080, < 8 MB
-    image: '', // '/media/hero.jpg' — also used as the video poster
+    video: '/media/hero.mp4', // short loop, muted, ~10–30 s, 1920×1080, < 8 MB (how it was made: hero/README.md)
+    image: '/media/hero.jpg', // also used as the video poster
     credit: null, // { label: '©Photographer', href: 'https://source', title: 'Source title' }
   },
 

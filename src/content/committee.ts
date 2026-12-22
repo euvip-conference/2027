@@ -81,7 +81,6 @@ export const committee: CommitteeGroup[] = [
     title: 'Tutorial Chairs',
     members: [
       { firstName: 'Muzammil', lastName: 'Behzad', organization: 'KFUPM, Dhahran', country: 'Saudi Arabia', imageUrl: '' },
-      // TODO: second chair, listed only as "Amine" in the committee sheet (surname and affiliation missing)
     ],
   },
   {

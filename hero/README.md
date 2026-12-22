@@ -1,6 +1,6 @@
 # Home-page background video
 
-`public/media/hero.mp4` (28 s, 1920×1080, no sound, under 8 MB) and its still `public/media/hero.jpg` are
+`public/media/hero.mp4` (28 s, 1920×1080, no sound, under 8 MB) and its still `public/media/hero-poster.jpg` are
 edited from ten Pexels clips: Paris from day through sunset and blue hour to night, with 0.9 s crossfades. The last
 shot fades into the first, so it loops without a jump. Set in `src/edition.config.ts` → `hero`.
 
@@ -26,6 +26,13 @@ To rebuild: download the 1080p file of each clip under the file name above (`1.m
 `mix.sh`, run it (needs ffmpeg) to get `master.mp4`, then compress:
 
     ffmpeg -i master.mp4 -an -c:v libx264 -preset slow -crf 31 -profile:v high -pix_fmt yuv420p -movflags +faststart ../public/media/hero.mp4
-    ffmpeg -ss 0 -i master.mp4 -frames:v 1 -q:v 6 ../public/media/hero.jpg
+    ffmpeg -ss 0 -i master.mp4 -frames:v 1 -q:v 6 ../public/media/hero-poster.jpg
 
 The raw clips are not kept in git.
+
+## Why `public/media/hero.jpg` is the share card
+
+For one day (21–22 Dec 2026) the link preview of the site pointed at `/media/hero.jpg`, then the video still.
+Chat apps that remembered that address kept showing the video frame. The still now lives at
+`hero-poster.jpg`, and `hero.jpg` is a JPEG copy of the share card (`media/social/EUVIP2027-share.png`), so the
+old address shows the card too. It can be deleted once old previews no longer matter.

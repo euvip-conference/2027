@@ -21,15 +21,15 @@ export const announcements: Announcement[] = [
     date: '2026-12-21',
     body: (
       <>
-        EUVIP 2027 will take place on 18–21 October 2027. The{' '}
-        <a className={boardLink} href={asset('/calls/#papers')}>
-          Call for Papers
+        The{' '}
+        <a className={boardLink} href={asset('/media/docs/EUVIP2027-CfP.pdf')} target="_blank" rel="noopener noreferrer">
+          Call for Papers (PDF)
         </a>{' '}
-        is out, together with the{' '}
+        is posted and can be downloaded. EUVIP 2027 will take place on 18–21 October 2027. The{' '}
         <a className={boardLink} href={asset('/calls/')}>
           calls
         </a>{' '}
-        for tutorials, special sessions, demos, the student session and project dissemination papers.
+        for tutorials, special sessions, demos, the student session and project dissemination papers are also open.
       </>
     ),
   },

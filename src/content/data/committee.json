@@ -111,14 +111,6 @@
     "imageUrl": "/media/committee/AhmedTaha.jpg"
   },
   {
-    "firstName": "Caroline",
-    "lastName": "Conti",
-    "role": "Publication Chairs",
-    "organization": "Instituto Universitário de Lisboa (ISCTE-IUL)",
-    "country": "Portugal",
-    "imageUrl": "/media/committee/CarolineConti.jpg"
-  },
-  {
     "firstName": "Enjie",
     "lastName": "Ghorbel",
     "role": "Award Jury Chairs",
@@ -205,6 +197,14 @@
     "organization": "KFUPM, Dhahran",
     "country": "Saudi Arabia",
     "imageUrl": "/media/committee/MuzammilBehzad.jpg"
+  },
+  {
+    "firstName": "Caroline",
+    "lastName": "Conti",
+    "role": "Tutorial Chairs",
+    "organization": "Instituto Universitário de Lisboa (ISCTE-IUL)",
+    "country": "Portugal",
+    "imageUrl": "/media/committee/CarolineConti.jpg"
   },
   {
     "firstName": "Anis",

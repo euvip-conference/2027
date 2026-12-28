@@ -1,6 +1,7 @@
 # Committee photos
 
-Files are in `public/media/committee/`, square, at most 480 px, JPEG. To add or replace one, drop a
+Files are in `public/media/committee/`, square, at most 480 px, JPEG, shown as circles: keep the face about
+40% of the height, with room above the head. Tight photos had their plain background extended. To add or replace one, drop a
 square photo there and set `imageUrl` in `src/content/committee.ts`. A member who prefers another
 photo (or none) only has to say so.
 

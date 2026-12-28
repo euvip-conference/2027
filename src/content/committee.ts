@@ -30,6 +30,7 @@ export const committee: CommitteeGroup[] = [
     title: 'Plenary Session Chairs',
     members: [
       { firstName: 'William', lastName: 'Puech', organization: 'Université de Montpellier', country: 'France', imageUrl: '' },
+      { firstName: 'Alessandro', lastName: 'Bruno', organization: 'IULM University, Milan', country: 'Italy', imageUrl: '/media/committee/AlessandroBruno.jpg' },
     ],
   },
   {
@@ -43,7 +44,7 @@ export const committee: CommitteeGroup[] = [
   {
     title: 'Student Session Chairs',
     members: [
-      { firstName: 'Yousra', lastName: 'Taifour', organization: 'Sorbonne Paris Nord University', country: 'France', imageUrl: '' },
+      { firstName: 'Yousra', lastName: 'Taifour', organization: 'Sorbonne Paris Nord University', country: 'France', imageUrl: '/media/committee/YousraTaifour.jpg' },
       { firstName: 'Nesryne', lastName: 'Mejri', organization: 'University of Luxembourg', country: 'Luxembourg', imageUrl: '/media/committee/NesryneMejri.jpg' },
     ],
   },
@@ -58,7 +59,6 @@ export const committee: CommitteeGroup[] = [
   {
     title: 'Award Jury Chairs',
     members: [
-      { firstName: 'Alessandro', lastName: 'Bruno', organization: 'IULM University, Milan', country: 'Italy', imageUrl: '/media/committee/AlessandroBruno.jpg' },
       { firstName: 'Enjie', lastName: 'Ghorbel', organization: 'ENSI, Tunis', country: 'Tunisia', imageUrl: '/media/committee/EnjieGhorbel.jpg' },
       { firstName: 'Amina', lastName: 'Serir', organization: 'USTHB, Algiers', country: 'Algeria', imageUrl: '/media/committee/AminaSerir.jpg' },
       { firstName: 'Juana', lastName: 'López Redondo', organization: 'University of Almería', country: 'Spain', imageUrl: '/media/committee/JuanaLopezRedondo.jpg' },

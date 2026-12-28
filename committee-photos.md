@@ -8,7 +8,7 @@ photo (or none) only has to say so.
 | --- | --- |
 | Beghdadi, Alaya-Cheikh, Rodrigues, Colonnese, Chetouani, Mitrea, Mejri, Bruno, Ghorbel, Gaudilliere, Kacem | EUVIP 2026 committee page (euvip2026.github.io/committee) |
 | Tliba | sent by the member |
-| Karl Thurnhofer-Hemsi, Ahmed Taha | sent by Marouane Tliba, 28 Dec 2026 (Taha: painted-style portrait) |
+| Karl Thurnhofer-Hemsi, Ahmed Taha, Yousra Taifour | sent by Marouane Tliba, 28 Dec 2026 |
 | Lei Jing | u-aizu.ac.jp/~leijing/team |
 | Richard Jiang | lancaster.ac.uk/scc/about-us/people/richard-jiang |
 | Caroline Conti | wp.ufpel.edu.br/dpvsa2021/speaker-caroline-conti (speaker page; ISCTE photo is only 100 px) |
@@ -27,4 +27,4 @@ photo (or none) only has to say so.
 | Mohamed Yagoubi | inn.no/english/find-an-employee/mohamed-yagoubi.html |
 
 Still without a photo: William Puech (the only one found, on lirmm.fr/~wpuech, is too tight a
-close-up to crop square) and Yousra Taifour (none on the L2TI page).
+close-up to crop square).

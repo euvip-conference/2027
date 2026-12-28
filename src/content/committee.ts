@@ -8,7 +8,8 @@ import type { CommitteeGroup } from '@/lib/types'
  * Where each photo came from: committee-photos.md (next to package.json).
  */
 // From "EUVIP 2027 committee - 05Dec2026.xlsx" (no e-mail addresses on the public site),
-// plus Ahmed Taha and Mohamed Amine Kerkouri, added on 22 Dec 2026.
+// plus Ahmed Taha and Mohamed Amine Kerkouri, added on 22 Dec 2026,
+// and Lei Jing and Karl Thurnhofer-Hemsi, added on 28 Dec 2026.
 export const committee: CommitteeGroup[] = [
   {
     title: 'General Chairs',
@@ -36,6 +37,7 @@ export const committee: CommitteeGroup[] = [
     members: [
       { firstName: 'Mihai', lastName: 'Mitrea', organization: 'Institut Polytechnique de Paris', country: 'France', imageUrl: '/media/committee/MihaiMitrea.jpg' },
       { firstName: 'Richard', lastName: 'Jiang', organization: 'Lancaster University', country: 'United Kingdom', imageUrl: '/media/committee/RichardJiang.jpg' },
+      { firstName: 'Lei', lastName: 'Jing', organization: 'University of Aizu, Fukushima', country: 'Japan', imageUrl: '/media/committee/LeiJing.jpg' },
     ],
   },
   {
@@ -49,7 +51,7 @@ export const committee: CommitteeGroup[] = [
     title: 'Publication Chairs',
     members: [
       { firstName: 'Marouane', lastName: 'Tliba', organization: 'University of Limoges and L2TI, Sorbonne Paris Nord University', country: 'France', imageUrl: '/media/committee/MarouaneTliba.jpg' },
-      { firstName: 'Ahmed', lastName: 'Taha', organization: 'University of Luxembourg', country: 'Luxembourg', imageUrl: '' },
+      { firstName: 'Ahmed', lastName: 'Taha', organization: 'University of Luxembourg', country: 'Luxembourg', imageUrl: '/media/committee/AhmedTaha.jpg' },
       { firstName: 'Caroline', lastName: 'Conti', organization: 'Instituto Universitário de Lisboa (ISCTE-IUL)', country: 'Portugal', imageUrl: '/media/committee/CarolineConti.jpg' },
     ],
   },
@@ -61,6 +63,7 @@ export const committee: CommitteeGroup[] = [
       { firstName: 'Amina', lastName: 'Serir', organization: 'USTHB, Algiers', country: 'Algeria', imageUrl: '/media/committee/AminaSerir.jpg' },
       { firstName: 'Juana', lastName: 'López Redondo', organization: 'University of Almería', country: 'Spain', imageUrl: '/media/committee/JuanaLopezRedondo.jpg' },
       { firstName: 'Vincent', lastName: 'Gaudilliere', organization: 'Loria, Inria, Université de Lorraine', country: 'France', imageUrl: '/media/committee/VincentGaudilliere.jpg' },
+      { firstName: 'Karl', lastName: 'Thurnhofer-Hemsi', organization: 'University of Málaga', country: 'Spain', imageUrl: '/media/committee/KarlThurnhoferHemsi.jpg' },
     ],
   },
   {

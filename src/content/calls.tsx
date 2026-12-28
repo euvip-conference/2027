@@ -1,4 +1,4 @@
-import type { Call, ImportantDate } from '@/lib/types'
+import type { Call } from '@/lib/types'
 import { site, formatDateRange } from '@/lib/site'
 import { importantDates } from './dates'
 import { topics } from './topics'
@@ -7,18 +7,9 @@ import { topics } from './topics'
  * Cards on /calls/. Each card opens in place and can be linked as /calls/#<id>.
  * Write description: 'TBC' to show "To be announced soon." (card can't be opened).
  * The Call for Papers topics are in ./topics.ts (shared with the printable CfP).
- * Deadlines come from ./dates.ts (pick them by event name below), so each date is typed once.
+ * Deadlines come from ./dates.ts: each call lists the dates whose `call` is its id.
  * Texts follow the EUVIP 2026 calls; review them each year.
  */
-
-/** Rows of ./dates.ts with these event names, in this order. */
-function datesFor(...events: string[]): ImportantDate[] {
-  return events.map((event) => {
-    const row = importantDates.find((d) => d.event === event)
-    if (!row) throw new Error(`calls.tsx: no "${event}" in dates.ts`)
-    return row
-  })
-}
 
 const ed = site.shortName
 const email = site.contactEmail
@@ -48,7 +39,7 @@ const submissionSystem = site.links.submission ? (
   'the submission system (link to be announced)'
 )
 
-export const calls: Call[] = [
+const callTexts: Call[] = [
   {
     id: 'papers',
     title: 'Call for Papers',
@@ -62,7 +53,6 @@ export const calls: Call[] = [
       `sessions, as well as tutorials and demo/industrial exhibitions.`,
     sectionsTitle: 'Topics of interest include, but are not limited to:',
     sections: topics,
-    dates: datesFor('Paper Submissions', 'Paper Notifications', 'Camera Ready Paper Submissions'),
     footer: (
       <>
         <p>
@@ -127,7 +117,6 @@ export const calls: Call[] = [
         ),
       },
     ],
-    dates: datesFor('Tutorial Proposals', 'Tutorial Notifications'),
   },
   {
     id: 'special-sessions',
@@ -161,7 +150,6 @@ export const calls: Call[] = [
         ),
       },
     ],
-    dates: datesFor('Special Sessions Proposals', 'Special Sessions Notifications'),
   },
   {
     id: 'demos',
@@ -208,7 +196,6 @@ export const calls: Call[] = [
         ),
       },
     ],
-    dates: datesFor('Demo Submissions', 'Demo Notifications'),
   },
   {
     id: 'student-session',
@@ -258,7 +245,6 @@ export const calls: Call[] = [
         content: <p>Questions about the Student Session can be sent to the Student Session Chairs at {mail('Student session')}.</p>,
       },
     ],
-    dates: datesFor('Student Session Submissions', 'Student Session Notifications'),
   },
   {
     id: 'project-dissemination',
@@ -310,3 +296,5 @@ export const calls: Call[] = [
     ],
   },
 ]
+
+export const calls: Call[] = callTexts.map((c) => ({ ...c, dates: importantDates.filter((d) => d.call === c.id) }))

@@ -1,4 +1,7 @@
 import type { EditionConfig } from '@/lib/types'
+import linksData from './content/data/links.json' with { type: 'json' }
+
+const links = linksData as unknown as Partial<EditionConfig['links']>
 
 /**
  * ONE FILE TO EDIT FIRST.
@@ -25,11 +28,8 @@ const edition: EditionConfig = {
   contactEmail: 'euvip@sorbonne-paris-nord.fr',
   socials: [], // e.g. [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/...' }]
 
-  links: {
-    registration: '',
-    submission: '', // e.g. 'https://cmt3.research.microsoft.com/EUVIP2027'
-    travelSupport: '',
-  },
+  // Registration, submission (CMT) and travel-support links: src/content/data/links.json, edited online at /admin/
+  links: { registration: links.registration ?? '', submission: links.submission ?? '', travelSupport: links.travelSupport ?? '' },
 
   hero: {
     video: '/media/hero.mp4', // short loop, muted, ~10–30 s, 1920×1080, < 8 MB (how it was made: hero/README.md)

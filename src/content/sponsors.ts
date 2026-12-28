@@ -1,29 +1,63 @@
 import type { SponsorPackage, SponsorTier } from '@/lib/types'
+import data from './data/sponsors.json' with { type: 'json' }
 
 /**
- * Confirmed sponsors, by tier. Logos in /public/media/sponsors/.
- * Tier icons available: /brand/sponsors-platinum.png, -gold, -silver, -bronze.
+ * Confirmed sponsors, by level. They are in ./data/sponsors.json, edited online at /admin/ (or by
+ * hand). Logos go in /public/media/sponsors/. The look of each level is set here.
  */
-export const sponsorTiers: SponsorTier[] = [
-  {
+const levels: Record<string, Omit<SponsorTier, 'sponsors'>> = {
+  hosted: {
     tier: 'HOSTED BY',
     background: 'bg-white',
     logoHeight: 'h-10 md:h-12',
     columns: 'grid-cols-1 sm:grid-cols-2',
-    sponsors: [
-      { name: 'Université Sorbonne Paris Nord', logo: '/media/sponsors/uspn.png', href: 'https://www.univ-spn.fr/' },
-      { name: 'Institut Galilée', logo: '/media/sponsors/institut-galilee.png', href: 'https://galilee.univ-spn.fr/' },
-    ],
   },
-  // {
-  //   tier: 'PLATINUM',
-  //   icon: '/brand/sponsors-platinum.png',
-  //   background: 'bg-[#f7fbfc]',
-  //   logoHeight: 'h-32 md:h-40',
-  //   columns: 'grid-cols-1 sm:grid-cols-2',
-  //   sponsors: [{ name: 'Company', logo: '/media/sponsors/company.png', href: 'https://...' }],
-  // },
-]
+  platinum: {
+    tier: 'PLATINUM',
+    icon: '/brand/sponsors-platinum.png',
+    background: 'bg-[#f7fbfc]',
+    logoHeight: 'h-32 md:h-40',
+    columns: 'grid-cols-1 sm:grid-cols-2',
+  },
+  gold: {
+    tier: 'GOLD',
+    icon: '/brand/sponsors-gold.png',
+    background: 'bg-[#fcfaf2]',
+    logoHeight: 'h-24 md:h-32',
+    columns: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  },
+  silver: {
+    tier: 'SILVER',
+    icon: '/brand/sponsors-silver.png',
+    background: 'bg-white',
+    logoHeight: 'h-20 md:h-24',
+    columns: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  },
+  bronze: {
+    tier: 'BRONZE',
+    icon: '/brand/sponsors-bronze.png',
+    background: 'bg-white',
+    logoHeight: 'h-16 md:h-20',
+    columns: 'grid-cols-2 lg:grid-cols-4',
+  },
+  partner: {
+    tier: 'PARTNERS',
+    background: 'bg-white',
+    logoHeight: 'h-16 md:h-20',
+    columns: 'grid-cols-2 lg:grid-cols-4',
+  },
+}
+
+type Row = { level?: string; sponsors?: { name?: string; logo?: string; href?: string }[] }
+
+export const sponsorTiers: SponsorTier[] = ((data as unknown as { tiers?: Row[] }).tiers ?? [])
+  .map((t) => ({
+    ...(levels[t.level ?? ''] ?? levels.partner),
+    sponsors: (t.sponsors ?? [])
+      .filter((s) => s.name && s.logo)
+      .map((s) => ({ name: s.name!, logo: s.logo!, href: s.href ?? '' })),
+  }))
+  .filter((t) => t.sponsors.length)
 
 /** Packages offered to potential sponsors (prices excl. VAT). Empty = section hidden. */
 export const sponsorPackages: SponsorPackage[] = [

@@ -1,0 +1,263 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.26.0/schema/sveltia-cms.json
+#
+# Website editor (Sveltia CMS), opened at /admin/ of the site. It edits src/content/data/*.json and the
+# pictures in public/media/. Each save is a commit on GitHub; the site updates itself in 1–2 minutes.
+# Sign-in: a personal GitHub key ("token") of someone with write access to the repository.
+
+backend:
+  name: github
+  repo: euvip-conference/2027
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'Editor: add {{collection}} “{{slug}}”'
+    update: 'Editor: update {{slug}}'
+    delete: 'Editor: delete {{slug}}'
+    uploadMedia: 'Editor: add picture {{path}}'
+    deleteMedia: 'Editor: delete picture {{path}}'
+
+app_title: EUVIP 2027 editor
+logo:
+  src: ../brand/logo.png
+site_url: https://euvip.org/2027/
+display_url: https://euvip.org/2027/
+media_folder: public/media/uploads
+public_folder: /media/uploads
+
+# Plain letters in picture file names (é becomes e)
+slug: { encoding: ascii, clean_accents: true, sanitize_replacement: '-' }
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 1000, height: 1000 }
+
+output:
+  omit_empty_optional_fields: true
+  json: { indent_style: space, indent_size: 2 }
+
+singletons:
+  - name: announcements
+    label: Announcements
+    icon: campaign
+    file: src/content/data/announcements.json
+    format: json
+    fields:
+      - name: items
+        label: Announcements
+        label_singular: Announcement
+        widget: list
+        required: false
+        hint: Shown on the home page, newest first.
+        add_to_top: true
+        collapsed: true
+        summary: '{{date}} · {{text}}'
+        fields:
+          - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}' }
+          - name: text
+            label: Text
+            widget: richtext
+            minimal: true
+            buttons: [bold, italic, link]
+            editor_components: []
+            modes: [rich_text, raw]
+            hint: For a page of this site, write the link as /calls/ or /committee/.
+          - name: logo
+            label: Sponsor or partner logo
+            widget: image
+            required: false
+            media_folder: /public/media/partners
+            public_folder: /media/partners
+          - { name: logoAlt, label: Name of the sponsor or partner, widget: string, required: false }
+          - { name: logoLink, label: Link of the logo, widget: string, type: url, required: false }
+          - { name: aboutLabel, label: 'Title of the “About” text', widget: string, required: false, hint: 'Example: About Company' }
+          - { name: aboutText, label: '“About” text', widget: text, required: false }
+
+  - name: dates
+    label: Important dates
+    icon: event
+    file: src/content/data/dates.json
+    format: json
+    fields:
+      - name: dates
+        label: Dates
+        label_singular: Date
+        widget: list
+        required: false
+        hint: Used by the home page, the Important Dates page and the calls. The Call for Papers PDF is made separately and does not change by itself.
+        collapsed: true
+        summary: '{{event}} · {{date}}'
+        fields:
+          - { name: event, label: Event, widget: string }
+          - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: 'Deadline at 23:59 Anywhere on Earth. Leave empty for “TBA”.' }
+          - name: was
+            label: Earlier dates, if extended
+            label_singular: Earlier date
+            widget: list
+            required: false
+            hint: Shown crossed out next to the new date.
+            field: { name: day, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+          - name: call
+            label: Also show under
+            widget: select
+            required: false
+            options:
+              - { label: Call for Papers, value: papers }
+              - { label: Call for Tutorials, value: tutorials }
+              - { label: Call for Special Sessions, value: special-sessions }
+              - { label: Call for Demos, value: demos }
+              - { label: Call for Student Session, value: student-session }
+              - { label: Call for Project Dissemination Papers, value: project-dissemination }
+
+  - name: committee
+    label: Committee
+    icon: groups
+    file: src/content/data/committee.json
+    format: json
+    fields:
+      - name: groups
+        label: Roles
+        label_singular: Role
+        widget: list
+        collapsed: true
+        summary: '{{title}}'
+        hint: Drag to change the order. A role without members shows “To be announced soon.”
+        fields:
+          - { name: title, label: Role, widget: string }
+          - name: members
+            label: Members
+            label_singular: Member
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{firstName}} {{lastName}}'
+            fields:
+              - { name: firstName, label: First name, widget: string }
+              - { name: lastName, label: Last name, widget: string }
+              - { name: organization, label: University or company, widget: string }
+              - { name: country, label: Country, widget: string }
+              - name: imageUrl
+                label: Photo
+                widget: image
+                required: false
+                media_folder: /public/media/committee
+                public_folder: /media/committee
+                hint: Shown as a circle. Best is a square photo with some space around the head. Without a photo, the initials are shown.
+              - { name: link, label: Personal page, widget: string, type: url, required: false }
+
+  - name: speakers
+    label: Keynote speakers
+    icon: mic
+    file: src/content/data/speakers.json
+    format: json
+    fields:
+      - name: speakers
+        label: Speakers
+        label_singular: Speaker
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: affiliation, label: University or company, widget: string }
+          - { name: country, label: Country, widget: string, required: false }
+          - name: imageUrl
+            label: Photo
+            widget: image
+            required: false
+            media_folder: /public/media/speakers
+            public_folder: /media/speakers
+          - { name: profileUrl, label: Personal page, widget: string, type: url, required: false }
+          - { name: talkTitle, label: Title of the talk, widget: string, required: false }
+          - { name: talkAbstract, label: Abstract, widget: text, required: false }
+          - { name: bio, label: Biography, widget: text, required: false }
+
+  - name: special-sessions
+    label: Special sessions
+    icon: topic
+    file: src/content/data/special-sessions.json
+    format: json
+    fields:
+      - name: sessions
+        label: Accepted special sessions
+        label_singular: Special session
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{title}}'
+        hint: Each one gets its own page and an entry in the menu.
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: slug, label: Page address, widget: string, required: false, hint: 'Optional, for example ai-for-3d-faces. Without it, the address is made from the title.' }
+          - name: organizers
+            label: Organizers
+            label_singular: Organizer
+            widget: list
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: affiliation, label: University or company, widget: string }
+          - name: abstract
+            label: Abstract
+            widget: richtext
+            buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list]
+            editor_components: []
+          - { name: topics, label: Topics, label_singular: Topic, widget: list, required: false, field: { name: topic, label: Topic, widget: string } }
+          - name: submission
+            label: How to submit
+            widget: richtext
+            required: false
+            buttons: [bold, italic, link]
+            editor_components: []
+
+  - name: sponsors
+    label: Sponsors
+    icon: handshake
+    file: src/content/data/sponsors.json
+    format: json
+    fields:
+      - name: tiers
+        label: Levels
+        label_singular: Level
+        widget: list
+        required: false
+        summary: '{{level}}'
+        fields:
+          - name: level
+            label: Level
+            widget: select
+            options:
+              - { label: Hosted by, value: hosted }
+              - { label: Platinum, value: platinum }
+              - { label: Gold, value: gold }
+              - { label: Silver, value: silver }
+              - { label: Bronze, value: bronze }
+              - { label: Partners, value: partner }
+          - name: sponsors
+            label: Sponsors
+            label_singular: Sponsor
+            widget: list
+            collapsed: true
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - name: logo
+                label: Logo
+                widget: image
+                media_folder: /public/media/sponsors
+                public_folder: /media/sponsors
+              - { name: href, label: Website, widget: string, type: url }
+
+  - name: links
+    label: Submission and registration links
+    icon: link
+    file: src/content/data/links.json
+    format: json
+    fields:
+      - { name: submission, label: Paper submission (Microsoft CMT), widget: string, type: url, required: false, hint: 'Empty: the site says “link to be announced”.' }
+      - { name: registration, label: Registration, widget: string, type: url, required: false }
+      - { name: travelSupport, label: Travel support, widget: string, type: url, required: false }

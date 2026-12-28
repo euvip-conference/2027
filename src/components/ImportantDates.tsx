@@ -68,7 +68,7 @@ export function ImportantDatesCountdown({ rows }: { rows: ImportantDate[] }) {
         </thead>
         <tbody>
           {rows.map((row, idx) => (
-            <tr key={row.event} className={idx % 2 === 0 ? 'bg-container/40' : ''}>
+            <tr key={`${row.event}-${idx}`} className={idx % 2 === 0 ? 'bg-container/40' : ''}>
               <td className="px-6 py-4 text-lg">{row.event}</td>
               <td className="px-6 py-4 text-right text-lg whitespace-nowrap">
                 <DateCell row={row} />

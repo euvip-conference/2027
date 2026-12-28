@@ -50,7 +50,7 @@ export function Speaker({ speaker }: { speaker: SpeakerT }) {
       <div className="flex flex-col items-center md:w-1/4">
         <div className="bg-background relative mb-4 h-36 w-36 overflow-hidden rounded-md shadow-sm md:h-40 md:w-40">
           {imageUrl ? (
-            <img src={asset(imageUrl)} alt={name} className="h-full w-full object-cover" loading="lazy" />
+            <img src={asset(imageUrl)} alt={name} className="h-full w-full object-cover object-[50%_20%]" loading="lazy" />
           ) : (
             <span className="text-container-foreground/50 flex h-full w-full items-center justify-center text-4xl font-bold">
               {initials}

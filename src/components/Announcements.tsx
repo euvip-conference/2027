@@ -12,11 +12,11 @@ export function Announcements({ items }: { items: Announcement[] }) {
         <p className="text-lg text-white/80">News about the call for papers, keynotes and registration will appear here.</p>
       ) : (
         <ul className="space-y-4">
-          {sorted.map((item) => {
+          {sorted.map((item, i) => {
             const label = <strong className="text-xl">{formatShortDate(item.date)}:</strong>
             if (!item.logo && !item.about) {
               return (
-                <li key={item.date + String(item.body).slice(0, 20)} className="flex gap-3 text-lg">
+                <li key={i} className="flex gap-3 text-lg">
                   <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-white" aria-hidden="true" />
                   <div>
                     {label} {item.body}
@@ -25,7 +25,7 @@ export function Announcements({ items }: { items: Announcement[] }) {
               )
             }
             return (
-              <li key={item.date + (item.logo?.alt ?? '')} className="rounded-xl border border-white/20 bg-white/5 p-5 shadow-sm">
+              <li key={i} className="rounded-xl border border-white/20 bg-white/5 p-5 shadow-sm">
                 <div className="flex flex-col items-start gap-5 sm:flex-row">
                   {item.logo ? (
                     <a

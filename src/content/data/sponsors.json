@@ -1,0 +1,19 @@
+{
+  "tiers": [
+    {
+      "level": "hosted",
+      "sponsors": [
+        {
+          "name": "Université Sorbonne Paris Nord",
+          "logo": "/media/sponsors/uspn.png",
+          "href": "https://www.univ-spn.fr/"
+        },
+        {
+          "name": "Institut Galilée",
+          "logo": "/media/sponsors/institut-galilee.png",
+          "href": "https://galilee.univ-spn.fr/"
+        }
+      ]
+    }
+  ]
+}

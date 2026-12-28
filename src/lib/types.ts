@@ -113,6 +113,8 @@ export type ImportantDate = {
   date: string | null
   /** Earlier deadlines that were extended — shown struck through */
   was?: string[]
+  /** Call on /calls/ that also lists this date (its id in calls.tsx) */
+  call?: string
 }
 
 export type Person = {

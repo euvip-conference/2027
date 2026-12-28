@@ -1,45 +1,30 @@
 import type { Announcement } from '@/lib/types'
 import { boardLink } from '@/components/Announcements'
-import { asset } from '@/lib/site' // internal links need the site's base path
+import { InlineMarkdown } from '@/lib/markdown'
+import data from './data/announcements.json' with { type: 'json' }
 
 /**
- * Home-page news, any order (sorted newest first on the page).
- *
- * Simple line:
- *   { date: '2027-02-16', body: <>The <a className={boardLink} href={asset('/calls/#papers')}>Call for Papers</a> is out.</> }
- *
- * Sponsor / partner with logo and a collapsible description:
- *   {
- *     date: '2027-04-30',
- *     body: <>Sponsorship Announcement — We are pleased to welcome <a className={boardLink} href="https://...">Company</a> as a sponsor.</>,
- *     logo: { src: '/media/partners/company.png', alt: 'Company logo', href: 'https://...' },
- *     about: { label: 'About Company', text: 'Two or three sentences supplied by the sponsor.' },
- *   }
+ * Home-page news (sorted newest first on the page). The texts are in ./data/announcements.json,
+ * edited online at /admin/ (or by hand): Markdown, with **bold** and [links](https://...).
+ * A link to a page or file of this site starts with "/", e.g. [calls](/calls/).
+ * Optional: logo, logoAlt and logoLink for a sponsor or partner; aboutLabel and aboutText for a
+ * collapsible paragraph.
  */
-export const announcements: Announcement[] = [
-  {
-    date: '2026-12-21',
-    body: (
-      <>
-        The{' '}
-        <a className={boardLink} href={asset('/media/docs/EUVIP2027-CfP.pdf')} target="_blank" rel="noopener noreferrer">
-          Call for Papers (PDF)
-        </a>{' '}
-        is posted and can be downloaded. EUVIP 2027 will take place on 18–21 October 2027. The{' '}
-        <a className={boardLink} href={asset('/calls/')}>
-          calls
-        </a>{' '}
-        for tutorials, special sessions, demos, the student session and project dissemination papers are also open.
-      </>
-    ),
-  },
-  {
-    date: '2026-12-04',
-    body: (
-      <>
-        The 15th edition of EUVIP will take place in Paris, France, in 2027, hosted by Université Sorbonne Paris
-        Nord. The call for papers, dates and venue details will be published here.
-      </>
-    ),
-  },
-]
+type Row = {
+  date?: string
+  text?: string
+  logo?: string
+  logoAlt?: string
+  logoLink?: string
+  aboutLabel?: string
+  aboutText?: string
+}
+
+export const announcements: Announcement[] = ((data as unknown as { items?: Row[] }).items ?? [])
+  .filter((a) => a.date && a.text)
+  .map((a) => ({
+    date: a.date!,
+    body: <InlineMarkdown text={a.text!} linkClassName={boardLink} />,
+    logo: a.logo ? { src: a.logo, alt: a.logoAlt ?? '', href: a.logoLink || undefined } : undefined,
+    about: a.aboutText ? { label: a.aboutLabel || 'About', text: a.aboutText } : undefined,
+  }))

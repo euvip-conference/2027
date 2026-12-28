@@ -25,14 +25,20 @@ out at the end. If you lose it, delete it on GitHub and create another one.
 
 ## Every time
 
-1. Open the editor and choose a section, for example *Important dates*.
-2. Make the change, then press **Save**.
-3. Wait 1 to 2 minutes and reload the website.
+1. Open the editor and choose a section on the left, for example *Important dates*.
+2. Click a line to change it, or **New** to add one. To remove one, tick its box and press **Delete**.
+3. The right side shows how it will look on the website. When it is right, press **Save**.
+4. Wait 1 to 2 minutes and reload the website.
 
 **Save** publishes at once: there is no second confirmation.
 
+- **Order**: press **Reorder**, move the lines, then press **Done**. Announcements are always shown newest first
+  on the website; to see them that way in the editor, choose *Sort → Date, new to old*.
+- **Committee**: each person has a *Role*. The roles and their order are in *Committee roles*. If you rename a role,
+  choose the new name again for each of its members.
 - **Photos**: any normal photo works. The editor makes it smaller and gives it a clean file name. Best is a
   square photo with some space around the head. Use photos you are allowed to publish.
+- **Sponsor in an announcement**: switch on *This is about a sponsor or partner* to add a logo and a short text.
 - **Extended deadline**: put the new date in *Date* and add the old one under *Earlier dates*. The website
   shows the old one crossed out.
 - **Date not known**: leave it empty; the website shows "TBA".

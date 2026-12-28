@@ -20,7 +20,7 @@ type Row = {
   aboutText?: string
 }
 
-export const announcements: Announcement[] = ((data as unknown as { items?: Row[] }).items ?? [])
+export const announcements: Announcement[] = (data as unknown as Row[])
   .filter((a) => a.date && a.text)
   .map((a) => ({
     date: a.date!,

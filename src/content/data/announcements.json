@@ -1,12 +1,10 @@
-{
-  "items": [
-    {
-      "date": "2026-12-21",
-      "text": "The [Call for Papers (PDF)](/media/docs/EUVIP2027-CfP.pdf) is posted and can be downloaded. EUVIP 2027 will take place on 18–21 October 2027. The [calls](/calls/) for tutorials, special sessions, demos, the student session and project dissemination papers are also open."
-    },
-    {
-      "date": "2026-12-04",
-      "text": "The 15th edition of EUVIP will take place in Paris, France, in 2027, hosted by Université Sorbonne Paris Nord. The call for papers, dates and venue details will be published here."
-    }
-  ]
-}
+[
+  {
+    "date": "2026-12-21",
+    "text": "The [Call for Papers (PDF)](/media/docs/EUVIP2027-CfP.pdf) is posted and can be downloaded. EUVIP 2027 will take place on 18–21 October 2027. The [calls](/calls/) for tutorials, special sessions, demos, the student session and project dissemination papers are also open."
+  },
+  {
+    "date": "2026-12-04",
+    "text": "The 15th edition of EUVIP will take place in Paris, France, in 2027, hosted by Université Sorbonne Paris Nord. The call for papers, dates and venue details will be published here."
+  }
+]

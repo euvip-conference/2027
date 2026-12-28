@@ -3,7 +3,7 @@ import data from './data/sponsors.json' with { type: 'json' }
 
 /**
  * Confirmed sponsors, by level. They are in ./data/sponsors.json, edited online at /admin/ (or by
- * hand). Logos go in /public/media/sponsors/. The look of each level is set here.
+ * hand). Logos go in /public/media/sponsors/. The order and look of the levels are set here.
  */
 const levels: Record<string, Omit<SponsorTier, 'sponsors'>> = {
   hosted: {
@@ -48,13 +48,15 @@ const levels: Record<string, Omit<SponsorTier, 'sponsors'>> = {
   },
 }
 
-type Row = { level?: string; sponsors?: { name?: string; logo?: string; href?: string }[] }
+type Row = { name?: string; level?: string; logo?: string; href?: string }
 
-export const sponsorTiers: SponsorTier[] = ((data as unknown as { tiers?: Row[] }).tiers ?? [])
-  .map((t) => ({
-    ...(levels[t.level ?? ''] ?? levels.partner),
-    sponsors: (t.sponsors ?? [])
-      .filter((s) => s.name && s.logo)
+const rows = (data as unknown as Row[]).filter((s) => s.name && s.logo)
+
+export const sponsorTiers: SponsorTier[] = Object.entries(levels)
+  .map(([level, look]) => ({
+    ...look,
+    sponsors: rows
+      .filter((s) => (s.level && s.level in levels ? s.level : 'partner') === level)
       .map((s) => ({ name: s.name!, logo: s.logo!, href: s.href ?? '' })),
   }))
   .filter((t) => t.sponsors.length)

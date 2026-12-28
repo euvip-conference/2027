@@ -1,59 +1,57 @@
-{
-  "dates": [
-    {
-      "event": "Tutorial Proposals",
-      "date": "2027-03-01",
-      "call": "tutorials"
-    },
-    {
-      "event": "Tutorial Notifications",
-      "date": "2027-03-08",
-      "call": "tutorials"
-    },
-    {
-      "event": "Special Sessions Proposals",
-      "date": "2027-04-01",
-      "call": "special-sessions"
-    },
-    {
-      "event": "Special Sessions Notifications",
-      "date": "2027-04-08",
-      "call": "special-sessions"
-    },
-    {
-      "event": "Paper Submissions",
-      "date": "2027-05-05",
-      "call": "papers"
-    },
-    {
-      "event": "Paper Notifications",
-      "date": "2027-06-10",
-      "call": "papers"
-    },
-    {
-      "event": "Demo Submissions",
-      "date": "2027-06-17",
-      "call": "demos"
-    },
-    {
-      "event": "Demo Notifications",
-      "date": "2027-06-24",
-      "call": "demos"
-    },
-    {
-      "event": "Student Session Submissions",
-      "date": "2027-06-17",
-      "call": "student-session"
-    },
-    {
-      "event": "Student Session Notifications",
-      "date": "2027-06-30",
-      "call": "student-session"
-    },
-    {
-      "event": "Camera Ready Paper Submissions",
-      "date": "2027-07-05",
-      "call": "papers"
-    }
-  ]
-}
+[
+  {
+    "event": "Tutorial Proposals",
+    "date": "2027-03-01",
+    "call": "tutorials"
+  },
+  {
+    "event": "Tutorial Notifications",
+    "date": "2027-03-08",
+    "call": "tutorials"
+  },
+  {
+    "event": "Special Sessions Proposals",
+    "date": "2027-04-01",
+    "call": "special-sessions"
+  },
+  {
+    "event": "Special Sessions Notifications",
+    "date": "2027-04-08",
+    "call": "special-sessions"
+  },
+  {
+    "event": "Paper Submissions",
+    "date": "2027-05-05",
+    "call": "papers"
+  },
+  {
+    "event": "Paper Notifications",
+    "date": "2027-06-10",
+    "call": "papers"
+  },
+  {
+    "event": "Demo Submissions",
+    "date": "2027-06-17",
+    "call": "demos"
+  },
+  {
+    "event": "Demo Notifications",
+    "date": "2027-06-24",
+    "call": "demos"
+  },
+  {
+    "event": "Student Session Submissions",
+    "date": "2027-06-17",
+    "call": "student-session"
+  },
+  {
+    "event": "Student Session Notifications",
+    "date": "2027-06-30",
+    "call": "student-session"
+  },
+  {
+    "event": "Camera Ready Paper Submissions",
+    "date": "2027-07-05",
+    "call": "papers"
+  }
+]

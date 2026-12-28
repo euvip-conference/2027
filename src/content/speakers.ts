@@ -6,6 +6,6 @@ import data from './data/speakers.json' with { type: 'json' }
  * name, affiliation, country, imageUrl, profileUrl, talkTitle, talkAbstract, bio.
  * Photos go in /public/media/speakers/.
  */
-export const speakers: Speaker[] = ((data as unknown as { speakers?: Partial<Speaker>[] }).speakers ?? [])
+export const speakers: Speaker[] = (data as unknown as Partial<Speaker>[])
   .filter((s) => s.name)
   .map((s) => ({ ...s, name: s.name!, affiliation: s.affiliation ?? '', imageUrl: s.imageUrl ?? '' }))

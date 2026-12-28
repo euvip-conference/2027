@@ -1,0 +1,44 @@
+/* Colours and shapes of the website (src/app/globals.css), for the editor's previews. */
+:root { color-scheme: light; --slate: #2f566e; --soft: #f6f8f7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--slate); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+main { padding: 1.5rem; overflow-wrap: anywhere; }
+p { margin: 0; }
+img { display: block; }
+h1, h2, h3 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: 1.75rem; font-weight: 800; }
+h2 { font-size: 1.375rem; font-weight: 800; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.where { margin-bottom: 1.5rem; font-size: 0.8125rem; color: #6b7280; }
+.bar { width: 4rem; height: 4px; margin: 0.5rem 0 1.25rem; border-radius: 9px; background: var(--slate); }
+.photo { width: 10rem; height: 10rem; overflow: hidden; border-radius: 6px; background: var(--soft); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); display: grid; place-items: center; }
+.photo.round { border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.12); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.photo span { font-size: 2.25rem; font-weight: 700; opacity: 0.5; }
+.member .card { width: 15rem; padding: 1rem; text-align: center; }
+.member .photo { margin: 0 auto 1rem; }
+.card p, .who p { font-size: 0.875rem; color: #4b5563; }
+.board { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1.5rem; background: var(--slate); color: #fff; font-size: 1.125rem; }
+.board > div:last-child { flex: 1 1 14rem; }
+.board strong { font-size: 1.25rem; }
+.logo { width: 10rem; height: 7rem; padding: 0.75rem; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+.logo img, .tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.about { margin-top: 1rem; padding-left: 1rem; border-left: 4px solid rgb(255 255 255 / 0.5); font-size: 1rem; }
+.about small { font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.7; }
+table { width: 100%; border-collapse: collapse; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
+th { padding: 1rem 1.25rem; background: var(--slate); color: #fff; text-align: left; font-weight: 600; }
+td { padding: 1rem 1.25rem; background: var(--soft); }
+th:last-child, td:last-child { text-align: right; }
+.speaker { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem; border: 1px solid #e5e7eb; background: var(--soft); }
+.who { width: 10rem; text-align: center; }
+.who h3 { margin-top: 1rem; }
+.talk { flex: 1 1 14rem; align-self: center; white-space: pre-line; }
+.talk h2 + p { margin-top: 0.25rem; opacity: 0.75; }
+.talk div { margin-top: 1.5rem; }
+.tba { font-size: 1.125rem; font-style: italic; color: #6b7280; }
+article h2 { margin-top: 2rem; }
+article p + p, article ul { margin: 1rem 0 0; }
+article ul.plain { margin: 0; padding: 0; list-style: none; }
+.level { display: inline-block; margin-bottom: 1.5rem; padding: 1rem 3rem 1rem 1.5rem; border-radius: 0 99px 99px 0; background: var(--slate); color: #fff; font-size: 1.25rem; font-weight: 600; text-transform: uppercase; }
+.tile { height: 9rem; max-width: 26rem; padding: 1.5rem; display: grid; place-items: center; box-shadow: 0 1px 4px rgb(0 0 0 / 0.15); }

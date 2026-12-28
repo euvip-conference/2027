@@ -24,7 +24,7 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
-export const specialSessions: SpecialSession[] = ((data as unknown as { sessions?: Row[] }).sessions ?? [])
+export const specialSessions: SpecialSession[] = (data as unknown as Row[])
   .filter((s) => s.title)
   .map((s, i) => ({
     slug: slugify(s.slug || s.title!) || `session-${i + 1}`,

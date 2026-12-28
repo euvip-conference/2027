@@ -10,7 +10,7 @@ import data from './data/dates.json' with { type: 'json' }
  */
 type Row = { event?: string; date?: string | null; was?: string[] | null; call?: string }
 
-export const importantDates: ImportantDate[] = ((data as unknown as { dates?: Row[] }).dates ?? []).map((d) => ({
+export const importantDates: ImportantDate[] = (data as unknown as Row[]).filter((d) => d.event).map((d) => ({
   event: d.event ?? '',
   date: d.date || null,
   was: d.was?.filter(Boolean),
